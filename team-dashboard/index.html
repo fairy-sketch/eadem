@@ -173,7 +173,7 @@ const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.get
 const today = () => iso(new Date());
 const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
 const fmt = d => d ? new Date(d + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'short' }) : '';
-const COLS = ['aufgaben','kunden','fragen','entscheidungen','meetings','wissen','termine','arbeit'];
+const COLS = ['aufgaben','kunden','fragen','entscheidungen','meetings','wissen','termine','arbeit','notizen'];
 const S = { route: 'start', filter: 'offen', open: null, err: '', loaded: false, stale: false, readOnly: false, me: null, uid: null, names: {}, cal: { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() } };
 COLS.forEach(c => S[c] = []);
 S.trash = {};
@@ -181,6 +181,7 @@ let db = null, user = null;
 
 const IC = {
   start: 'M4 11l8-7 8 7v9H4z',
+  aktuell: 'M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11',
   aufgaben: 'M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10',
   kalender: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
   fragen: 'M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 19h.01',
@@ -192,7 +193,7 @@ const IC = {
   papierkorb: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'
 };
 const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
-const NAV = [['start','Start'],'Arbeit',['team','Woran wir arbeiten'],['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['entscheidungen','Entscheidungen'],['wissen','Wissen'],['papierkorb','Papierkorb']];
+const NAV = [['start','Start'],['aktuell','Aktuell'],'Arbeit',['team','Woran wir arbeiten'],['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['entscheidungen','Entscheidungen'],['wissen','Wissen'],['papierkorb','Papierkorb']];
 
 let flashT = 0;
 function flash(msg){ const t = $('#flash'); t.textContent = msg; t.classList.add('show'); clearTimeout(flashT); flashT = setTimeout(() => t.classList.remove('show'), 2600); }
@@ -291,6 +292,23 @@ V.team = () => {
 ${ws.length ? '' : '<p class="empty">Noch niemand hat etwas festgehalten. Fang oben an.</p>'}`;
 };
 
+const notes = () => S.notizen.slice().sort((a, b) => (b.datum || '').localeCompare(a.datum || '') || (b.erstellt || '').localeCompare(a.erstellt || ''));
+const dlong = d => d ? new Date(d + 'T12:00').toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+function noteCard(n, edit){
+  const open = edit && S.open === 'n:' + n.id;
+  return `<section class="card2" id="n-${esc(n.id)}"><div class="hd"><div><span class="pl anl">${esc(fmt(n.datum))}${n.von ? ' · von ' + esc(n.von) : ''}</span><h2>${esc(n.titel)}</h2></div>${edit ? `<button class="bo sm" data-open="n:${esc(n.id)}">${open ? 'Schliessen' : 'Bearbeiten'}</button>` : ''}</div>
+${open ? `<form class="form" data-save-notiz="${esc(n.id)}"><label class="w4">Titel<input class="in" name="titel" value="${esc(n.titel)}"></label><label class="w4">Notiz<textarea class="in" name="text" style="min-height:220px">${esc(n.text || '')}</textarea></label><span class="acts w4"><button class="bb sm" type="submit">Speichern</button><button class="bo sm" type="button" data-del="notizen:${esc(n.id)}">Löschen</button></span></form>` : `<p style="white-space:pre-line;margin:0">${esc(n.text || '')}</p>`}</section>`;
+}
+V.aktuell = () => {
+  const ns = notes();
+  return hd('Aktuell', 'Was gerade für alle gilt: Alignments, Richtungswechsel, wichtige Hinweise. Die neueste Notiz steht auch auf der Startseite.') + `
+${ns.map(n => noteCard(n, true)).join('') || '<p class="empty">Noch keine Notiz. Halte unten fest, was alle wissen müssen.</p>'}
+<section class="card2"><div class="th"><span>Neue Notiz fürs Team</span></div><form class="form" data-new-notiz="1">
+<label class="w4">Titel<input class="in" name="titel" placeholder="z. B. Alignment mit Philipp"></label>
+<label class="w4">Notiz<textarea class="in" name="text" style="min-height:160px" placeholder="Was gilt jetzt, und was folgt daraus?"></textarea></label>
+<span class="w4"><button class="bb" type="submit">Für alle festhalten</button></span></form></section>`;
+};
+
 const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend'; };
 
 V.start = () => {
@@ -300,6 +318,9 @@ V.start = () => {
 <section class="tile s4" aria-label="Festhalten"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="font-size:40px;line-height:1.05">${greet()}, Team.</h1><div class="h1b">Was steht an?</div></div><span class="lbl">Ein Satz reicht · wird zur Aufgabe</span></div>
 ${askBox('quick', 'z. B. Offene Fragen an megasoft bis Freitag schicken', 'Festhalten')}
 <div class="chs">${['Hero-Bild für megasoft generieren','Pitch-Termin mit megasoft vereinbaren','Lotti mit megasoft abstimmen'].map(x => `<button class="ch" data-fill="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>
+${(() => { const n = notes()[0]; if (!n) return ''; const more = notes().length - 1;
+  return `<section class="tile s4" aria-label="Aktuell"><div class="th"><span>Aktuell · ${esc(dlong(n.datum))}${n.von ? ' · von ' + esc(n.von) : ''}</span><a href="#aktuell" class="lk">${more ? 'Alle ' + (more + 1) + ' Notizen' : 'Öffnen'}</a></div>
+<b class="big">${esc(n.titel)}</b><p style="white-space:pre-line;margin:0;font-size:14.5px;line-height:1.55">${esc(n.text || '')}</p></section>`; })()}
 <section class="tile s2 anl"><div class="th"><span>Das steht an</span><span>${nx ? esc(KIND[S.termine.includes(nx) ? 'termin' : 'meeting']) : ''}</span></div>
 ${nx ? `<b class="big">${esc(nx.titel)}</b><span style="font-size:14px;color:var(--anlT)">${esc(new Date(nx.datum + 'T12:00').toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' }))}${nx.zeit ? ', ' + esc(nx.zeit) + ' Uhr' : ''}</span>` : '<b class="big">Noch kein Termin geplant.</b><span style="font-size:14px;color:var(--anlT)">Trag den nächsten Termin im Kalender ein, dann steht er hier.</span>'}
 <a class="bb sm" href="#kalender" style="align-self:flex-start;margin-top:auto">Zum Kalender</a></section>
@@ -407,7 +428,7 @@ V.wissen = () => hd('Wissen', 'Alles, was ihr immer wieder braucht: Marke, Konze
 <span class="w4"><button class="bb" type="submit">Link speichern</button></span></form></section>`;
 
 V.papierkorb = () => {
-  const NAMES = { aufgaben: 'Aufgabe', kunden: 'Kunde', fragen: 'Frage', entscheidungen: 'Entscheidung', meetings: 'Meeting', wissen: 'Link', termine: 'Termin', arbeit: 'Arbeit' };
+  const NAMES = { aufgaben: 'Aufgabe', kunden: 'Kunde', fragen: 'Frage', entscheidungen: 'Entscheidung', meetings: 'Meeting', wissen: 'Link', termine: 'Termin', arbeit: 'Arbeit', notizen: 'Notiz' };
   const items = Object.keys(S.trash).flatMap(c => (S.trash[c] || []).map(x => ({ c, x }))).sort((a, b) => (b.x.geloescht || '').localeCompare(a.x.geloescht || ''));
   return hd('Papierkorb', 'Hier wird nichts endgültig gelöscht. Alles, was jemand löscht, landet hier und lässt sich mit einem Klick zurückholen.') + `
 <div class="rows">${items.map(({ c, x }) => `<div class="r c3"><span class="pl quiet">${NAMES[c] || c}</span><span class="t"><b>${esc(x.titel || x.frage || x.was || x.name || 'Eintrag')}</b><span>gelöscht ${esc(ago(x.geloescht))}</span></span><button class="bo sm" data-restore="${esc(c)}:${esc(x.id)}">Wiederherstellen</button></div>`).join('') || '<p class="empty">Der Papierkorb ist leer.</p>'}</div>`;
@@ -465,6 +486,8 @@ document.addEventListener('submit', async e => {
     if (await saveWork([...myItems(), { titel: d.titel.trim(), link: l, notiz: d.notiz.trim(), at: now }], 'Festgehalten. Das Team sieht es jetzt.')) f.reset(); return; }
   if (f.dataset.wsave) { const l = d.link.trim(); if (l && !/^https:\/\//.test(l)) { need('', 'link'); flash('Der Link muss mit https:// beginnen.'); return; }
     const it = myItems(), i = +f.dataset.wsave; if (!it[i]) return; it[i] = { ...it[i], link: l, notiz: d.notiz.trim(), at: now }; if (await saveWork(it, 'Neuer Stand gespeichert.')) { S.open = null; render(); } return; }
+  if (f.dataset.newNotiz) { if (!need(d.titel, 'titel')) return; if (!need(d.text, 'text')) return; if (await write('notizen', null, { titel: d.titel.trim(), text: d.text.trim(), datum: today(), von: ['Ich','Jemand'].includes(S.names[S.me]) ? '' : (S.names[S.me] || ''), vonId: S.me || '', erstellt: now }, 'Notiz festgehalten. Alle sehen sie jetzt auf der Startseite.')) f.reset(); return; }
+  if (f.dataset.saveNotiz) { if (!need(d.titel, 'titel')) return; await write('notizen', f.dataset.saveNotiz, { titel: d.titel.trim(), text: d.text, geaendert: now }, 'Notiz gespeichert.'); S.open = null; render(); return; }
   if (f.dataset.newLink) { if (!need(d.titel, 'titel')) return; if (!/^https:\/\//.test(d.url.trim())) { need('', 'url'); flash('Die Adresse muss mit https:// beginnen.'); return; } if (await write('wissen', null, { titel: d.titel.trim(), url: d.url.trim(), art: d.art.trim(), beschreibung: '' }, 'Link gespeichert.')) f.reset(); }
 });
 
