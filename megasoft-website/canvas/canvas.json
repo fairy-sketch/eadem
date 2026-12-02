@@ -1,0 +1,91 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-02T10:40:00Z"
+ },
+ "title": "megasoft.de · aus der Matrix",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3100,
+   "title": "Startseite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lizenzen.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "title": "Service · Lizenzbeschaffung und Licence Manager",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sicherheit.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "title": "megasoft® IT-Service",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Hersteller.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 3600,
+   "title": "Hersteller-Portfolio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Main-Illustriert.dc.html": {
+   "x": 0,
+   "y": 3600,
+   "w": 1440,
+   "h": 5950,
+   "title": "Startseite · mit Illustrationen wie auf Instagram",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Lizenzen.dc.html",
+  "Sicherheit.dc.html",
+  "Hersteller.dc.html",
+  "Main-Illustriert.dc.html"
+ ],
+ "notes": {
+  "titel": {
+   "x": 0,
+   "y": -300,
+   "text": "megasoft.de, gebaut aus der Matrix v1 · Startseite und drei Wege",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "illu": {
+   "x": 0,
+   "y": 3320,
+   "text": "Variante: Illustrationen und Script-Titel aus dem Instagram-Look",
+   "kind": "title1",
+   "maxW": 3000
+  },
+  "illunote": {
+   "x": 1520,
+   "y": 3600,
+   "w": 420,
+   "size": "m",
+   "fill": "blue",
+   "text": "Illustrationen mit Grok generiert, nach dem Stil der megasoft-Instagram-Posts. Hero ist Platzhalter (Workshop-Szene), bis das Hero-Bild da ist. Farben und Schriften aus Instagram sind noch nicht in «Wie wir aussehen» der Matrix."
+  }
+ },
+ "designSystems": []
+}

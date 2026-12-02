@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>megasoft Hersteller</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1C39A7}a:hover{color:#0C1D6B}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 170px;gap:16px;align-items:center}
+.nav{display:flex;gap:28px}
+@media (max-width:1000px){.nav{display:none}}
+@media (max-width:640px){.wrap{padding:0 20px}.row{grid-template-columns:minmax(0,1fr)}.head{display:none !important}.h1{font-size:38px !important}}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #1A1A1A; font-family: 'Inter', Arial, sans-serif; font-size: 17px; line-height: 1.55">
+
+<header class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 88px">
+<a href="Main-Illustriert.dc.html" style="display: flex"><img src="/_blob/7555c0faeafff109903f7a2eeaaa104d" alt="megasoft, zur Startseite" style="height: 44px; width: 189px; object-fit: contain"></a>
+<nav class="nav" aria-label="Hauptnavigation" style="font-size: 16px; font-weight: 600">
+<a href="Main-Illustriert.dc.html#loesungen" style="color: #1A1A1A; text-decoration: none">Lösungen</a>
+<a href="Lizenzen.dc.html" style="color: #1A1A1A; text-decoration: none">Service</a>
+<a href="Sicherheit.dc.html" style="color: #1A1A1A; text-decoration: none">megasoft® IT-Service</a>
+<a href="Main-Illustriert.dc.html#aktuell" style="color: #1A1A1A; text-decoration: none">Magazin</a>
+<a href="Main-Illustriert.dc.html#events" style="color: #1A1A1A; text-decoration: none">Events</a>
+<a href="Hersteller.dc.html" aria-current="page" style="color: #1C39A7; text-decoration: none">Hersteller</a>
+</nav>
+<a href="Main-Illustriert.dc.html#kontakt" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: #0C1D6B; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">Kontakt</a>
+</header>
+
+<div class="wrap" style="padding-top: 8px; font-size: 14px; color: #4A4F63"><a href="Main-Illustriert.dc.html">Start</a> › Hersteller-Portfolio</div>
+
+<section class="wrap" style="padding-top: 32px; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 800px">
+<h1 class="h1" style="margin: 0; font-family: 'Poppins', Arial, sans-serif; font-weight: 700; font-size: 52px; line-height: 1.08; letter-spacing: -1.2px; color: #0C1D6B">Über 900 Hersteller. Ein Ansprechpartner.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A4266">Zertifizierte Partnerschaften mit den großen Herstellern und mit deutschen Hidden Champions. Suchen Sie nach Name, Produkt oder Lösung. Ist Ihr Hersteller nicht dabei, fragen Sie trotzdem.</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 72px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<label style="display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 56px; border-radius: 14px; box-shadow: 0 0 0 2px #0C1D6B; max-width: 620px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C1D6B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="search" aria-label="Hersteller oder Thema suchen" placeholder="z. B. Backup, Adobe, CorelDRAW" value="{{q}}" onInput="{{type}}" style="flex: 1; min-width: 0; height: 48px; border: 0; outline: none; font: inherit; background: transparent">
+</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="group" aria-label="Nach Thema filtern">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 15px; color: #4A4F63">{{count}}</span>
+<div style="display: flex; flex-direction: column; border-radius: 20px; box-shadow: 0 0 0 1px #D9DEEF; overflow: hidden">
+<div class="row head" style="padding: 14px 24px; background: #F2F4FA; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #3A4266"><span>HERSTELLER</span><span>WOFÜR</span><span>PARTNERSTATUS</span><span></span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div class="row" style="padding: 18px 24px; border-top: 1px solid #E4E8F4">
+<span style="display: flex; flex-direction: column"><b style="font-size: 18px; color: #0C1D6B">{{r.name}}</b><span style="font-size: 14px; color: #4A4F63">{{r.note}}</span></span>
+<span style="color: #3A4266">{{r.cat}}</span>
+<span style="color: #3A4266">{{r.status}}</span>
+<a href="Lizenzen.dc.html#anfrage" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px; background: #F2F4FA; color: #0C1D6B; font-weight: 600; text-decoration: none">Anfragen</a>
+</div>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 24px; border-top: 1px solid #E4E8F4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"><span>Nicht in der Liste? Wir arbeiten mit über 900 Herstellern. Fragen Sie einfach.</span><a href="Lizenzen.dc.html#anfrage" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: #1C39A7; color: #FFFFFF; font-weight: 600; text-decoration: none">Trotzdem anfragen</a></div>
+</sc-if>
+</div>
+<span style="font-size: 14px; color: #4A4F63">Hersteller nennen wir als Text. Logos zeigen wir nur mit dem Leitfaden des Herstellers.</span>
+</div>
+</section>
+
+<footer style="background: #08144D; color: #DDE3FF; padding: 40px 0; font-size: 14px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<img src="/_blob/fe76ee628a168563ffb8b35083a8e5b3" alt="megasoft" style="height: 36px; width: 164px; object-fit: contain">
+<span>MEGASOFT® IT GmbH &amp; Co. KG · Niederstr. 41 · 40789 Monheim am Rhein</span>
+<span style="display: flex; gap: 20px"><a href="Main-Illustriert.dc.html#kontakt" style="color: #FFFFFF">Impressum</a><a href="Main-Illustriert.dc.html#kontakt" style="color: #FFFFFF">Datenschutz</a><a href="Main-Illustriert.dc.html#kontakt" style="color: #FFFFFF">AGB</a></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const cat = s.cat || 'Alle', q = (s.q || '').trim().toLowerCase();
+const all = [["Microsoft", "Cloud & Datacenter", "Silver Partner", "Azure, Microsoft 365"], ["Amazon AWS", "Cloud & Datacenter", "–", ""], ["Adobe", "Grafik, Design & CAD", "Gold Partner", "Photoshop, Illustrator, InDesign, Acrobat"], ["Autodesk", "Grafik, Design & CAD", "–", ""], ["Corel (Alludo)", "Grafik, Design & CAD", "Lizenzpartner", "CorelDRAW Graphics Suite"], ["Trimble", "Grafik, Design & CAD", "–", "SketchUp Pro"], ["Quest Software", "Sicherheit, Backup & Restore", "zertifizierter Partner", ""], ["Progress Software", "Sicherheit, Backup & Restore", "Value Added Reseller", ""], ["Veeam", "Sicherheit, Backup & Restore", "ProPartner Silver Reseller", ""], ["Unitrends", "Sicherheit, Backup & Restore", "–", "Backup-Appliances"], ["Macrium", "Sicherheit, Backup & Restore", "–", "Macrium Reflect"], ["blancco", "Sicherheit, Backup & Restore", "–", "sichere Datenlöschung"], ["Secureworks", "Sicherheit, Backup & Restore", "–", "Taegis XDR"], ["Probely", "Sicherheit, Backup & Restore", "–", "Web- und API-Scans"], ["TeamViewer", "Produktivität & Collaboration", "Gold Partner", "Fernwartung"], ["Nitro", "Produktivität & Collaboration", "–", "Nitro Pro, Productivity Suite"], ["MindManager", "Produktivität & Collaboration", "–", ""], ["Docusign", "Produktivität & Collaboration", "Partner", "neu seit 23.11.2026"], ["i-doit", "Produktivität & Collaboration", "Partner", "IT-Dokumentation, neu seit 11/2026"], ["Embarcadero", "Entwickler Tools", "–", "Delphi, C++Builder, RAD Studio"], ["Cisco", "IT-Security & Netzwerk", "Partner", "neu seit 10/2026"], ["Tenable", "IT-Security & Netzwerk", "–", ""], ["Fortinet", "IT-Security & Netzwerk", "–", ""], ["ESET", "IT-Security & Netzwerk", "–", ""], ["macmon", "IT-Security & Netzwerk", "–", "Aktion bis 17.12.2026"], ["One Identity", "IT-Security & Netzwerk", "–", "Webinar am 10.12.2026"], ["Paessler", "IT-Security & Netzwerk", "Certified Gold Partner", "Monitoring"], ["CodeTwo", "IT-Security & Netzwerk", "Platinum Reseller", "E-Mail-Signaturen"], ["NinjaOne", "IT-Security & Netzwerk", "–", "Endpoint-Management"], ["Citrix", "Weitere", "–", ""], ["IBM", "Weitere", "–", ""], ["SAP", "Weitere", "–", ""], ["Dell", "Weitere", "–", ""], ["VMware", "Weitere", "–", ""], ["Oracle", "Weitere", "–", ""], ["Red Hat", "Weitere", "–", ""], ["Proxmox", "Weitere", "–", ""], ["Huawei", "Weitere", "–", ""]];
+const cats = ["Alle", "Cloud & Datacenter", "Grafik, Design & CAD", "Sicherheit, Backup & Restore", "Produktivität & Collaboration", "Entwickler Tools", "IT-Security & Netzwerk", "Weitere"];
+const on = 'height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: #0C1D6B; color: #FFFFFF; font-weight: 600; cursor: pointer';
+const off = 'height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: #F2F4FA; color: #0C1D6B; font-weight: 600; cursor: pointer';
+const rows = all.filter(r => (cat === 'Alle' || r[1] === cat) && (!q || r.join(' ').toLowerCase().includes(q))).map(r => ({ name: r[0], cat: r[1], status: r[2], note: r[3] }));
+return {
+q: s.q || '',
+type: e => this.setState({ q: e.target.value }),
+cats: cats.map(c => ({ label: c, on: c === cat ? 'true' : 'false', style: c === cat ? on : off, pick: () => this.setState({ cat: c }) })),
+rows,
+count: rows.length + ' von ' + all.length + ' hier gezeigten Herstellern',
+empty: true
+};
+}
+}
+</script>
+</body>
+</html>

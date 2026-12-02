@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EADEM · Team</title>
+<style>
+/* VOICE  ruhig, präzise, einfach. Du-Form, Schweizer Schreibweise.
+   IDEA   die Werkbank des Teams, gebaut wie Eadem selbst (Vorschau Eadem-Matrix, Bento + Swiss-Raster)
+   PICTURE die Start-Kacheln mit Bedeutungsfarben
+   COLOUR Papier EFEEEA, Tinte 151514, Blau = steht an, Lime = ihr seid dran, Sand = Marke
+   TYPE   Satoshi für Titel, Switzer für Text */
+@font-face{font-family:"Satoshi";src:url("fonts/satoshi.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Switzer";src:url("fonts/switzer.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--paper:#EFEEEA;--card:#fff;--ink:#151514;--soft:#6B6A64;--line:#E7E5DF;--fill:#F4F3EF;--fill2:#EAE8E2;--row:#F0EEE9;
+--sans:"Switzer",system-ui,sans-serif;--head:"Satoshi","Switzer",system-ui,sans-serif;
+--anl:#DCE4FB;--anlT:#25407F;--wait:#E7F5C6;--waitT:#3D5A0A;--brand:#F3E9DA;--brandT:#6B4A1D;--lime:#C8F560;
+--rx:28px;--rl:22px;--rm:16px;--sh:0 1px 2px rgba(21,21,20,.04),0 10px 30px -18px rgba(21,21,20,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.003em;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.035em}
+h2{font-size:19px;font-weight:700;letter-spacing:-.025em}
+p{margin:0}
+.sub{margin:0;font-size:15px;color:var(--soft);max-width:640px}
+.lbl{font-size:13px;color:var(--soft)}
+/* Rahmen */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.zs{display:flex;flex-direction:column;gap:22px;padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.zbrand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.zlogo{font-weight:700;font-size:21px;letter-spacing:-.04em;font-family:var(--head)}
+.zbrand .sep{width:1px;height:18px;background:#DAD7D1}
+.zbrand b{font-size:15px;font-weight:600}
+.newbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:var(--rm);background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+.znav{display:flex;flex-direction:column;gap:2px}
+.ngrp{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9A988F;padding:14px 12px 6px}
+.znav a{display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 12px;border-radius:14px;font-size:14.5px;color:var(--soft);text-decoration:none;transition:background-color .2s,color .2s}
+.znav a>span:first-child{display:flex;align-items:center;gap:10px}
+.znav a svg{flex:none;opacity:.85}
+.znav a:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+.znav a[aria-current=page]{background:#fff;color:var(--ink);font-weight:600;box-shadow:var(--sh)}
+.znav a .n{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.znote{margin-top:auto;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--sh);font-size:12.5px;color:var(--soft);line-height:1.45}
+main{padding:48px 40px 80px}
+.col{width:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:28px;animation:rise .4s ease both}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.hd>div{display:flex;flex-direction:column;gap:8px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Knöpfe */
+.bb{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border:0;border-radius:var(--rm);background:var(--ink);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;transition:box-shadow .2s,transform .12s}
+.bb.sm{height:38px;border-radius:12px;padding:0 16px;font-size:13.5px}
+.bo{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--fill);font-size:14px;font-weight:500;cursor:pointer;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .12s}
+.bo.sm{height:36px;border-radius:12px;padding:0 14px;font-size:13px}
+.bo:hover,.ch:hover{background:var(--fill2)}
+.bb:active,.bo:active,.ch:active{transform:scale(.98)}
+.ch{min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:var(--fill);font-size:14px;cursor:pointer;text-align:left;transition:background-color .2s}
+.ch[aria-pressed=true]{background:var(--ink);color:#fff}
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.lk{border:0;background:none;padding:0;font-size:13px;color:var(--soft);text-decoration:none;cursor:pointer}
+.lk:hover{color:var(--ink)}
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:var(--rx);background:#fff;box-shadow:var(--sh);min-width:0}
+.tile.s1{grid-column:span 1}.tile.s2{grid-column:span 2}.tile.s3{grid-column:span 3}.tile.s4{grid-column:span 4}
+.tile.anl{background:var(--anl);box-shadow:none}.tile.wait{background:var(--wait);box-shadow:none}.tile.brand{background:var(--brand);box-shadow:none}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.anl .th{color:var(--anlT)}.wait .th{color:var(--waitT)}.brand .th{color:var(--brandT)}
+.big{font:700 24px/1.15 var(--head);letter-spacing:-.025em}
+.anl .big{color:#0C1D6B}
+.num{font:700 60px/1 var(--head);letter-spacing:-.05em;white-space:nowrap}
+.brand .num{color:#3B2A12}
+.h1b{font:700 40px/1.05 var(--head);letter-spacing:-.035em;color:#A8A69F}
+.hbox{display:flex;gap:10px;align-items:center;background:var(--fill);border-radius:20px;padding:8px 8px 8px 20px}
+.hbox input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;outline:none;height:46px}
+.hbox.err{box-shadow:inset 0 0 0 2px #E0A100}
+.needmsg{display:block;margin-top:-6px;font-size:13px;color:#8A5A00}
+.wrow{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.72)}
+.wrow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.wrow .t b{font-weight:600;font-size:14.5px}.wrow .t span{font-size:12.5px;color:var(--soft)}
+.tile:not(.anl):not(.wait):not(.brand) .wrow{background:var(--fill)}
+.chtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chtile{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:20px;background:var(--fill);text-decoration:none;color:var(--ink);transition:background .2s,transform .2s}
+.chtile:hover{background:var(--fill2);transform:translateY(-2px)}
+.chtile .ic{width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center}
+.chtile b{font-weight:600;font-size:14px}.chtile span{font-size:12px;color:var(--soft)}
+/* Listen im Swiss-Raster */
+.rows{display:flex;flex-direction:column;background:#fff;border-radius:var(--rl);box-shadow:var(--sh);padding:4px 0}
+.r{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 120px 96px 132px;column-gap:16px;align-items:center;min-height:56px;padding:8px 20px;border-top:1px solid var(--row)}
+.r:first-child{border-top:0}
+.r .t{display:flex;flex-direction:column;min-width:0}.r .t b{font-size:15px;font-weight:400}.r .t span{font-size:12px;color:var(--soft)}
+.r .m{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r>.bo,.r>.bb,.r>a.bo{justify-self:stretch}
+.r.done .t b{color:var(--soft);text-decoration:line-through}
+.r.c4{grid-template-columns:36px minmax(0,1fr) 150px 132px}
+.r.c3{grid-template-columns:110px minmax(0,1fr) 132px}
+.sdot{width:30px;height:30px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.sdot i{display:block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.sdot.arbeit i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.sdot.erledigt i{background:var(--ink)}
+.sdot:hover{background:var(--fill)}
+.pl{display:inline-flex;align-items:center;gap:8px;min-height:24px;padding:3px 10px;border-radius:999px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;justify-self:start}
+.pl.need{background:var(--wait);color:var(--waitT)}
+.pl.anl{background:var(--anl);color:var(--anlT)}
+.pl.quiet{padding-left:0;padding-right:0;color:var(--soft)}
+.ed{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;padding:14px;margin:4px 0 8px;border-radius:18px;background:var(--fill);animation:fade .25s}
+.ed .in{background:#fff}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.form label,.ed label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+.w2{grid-column:span 2}.w4{grid-column:1/-1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.in{height:46px;padding:0 14px;border:0;border-radius:14px;background:var(--fill);font-size:15px;width:100%;color:var(--ink)}
+textarea.in{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
+.in:focus{outline:2px solid var(--ink);outline-offset:0}
+.in.needin{box-shadow:inset 0 0 0 2px #E0A100;animation:nudge .35s}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card2{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--rx);background:#fff;box-shadow:var(--sh)}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.empty{color:var(--soft);padding:14px 20px;font-size:14px}
+.note{padding:16px 20px;border-radius:20px;background:var(--wait);color:var(--waitT);font-size:14px}
+/* Kalender */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9A988F;padding:0 8px 4px}
+.day{display:flex;flex-direction:column;gap:3px;min-height:108px;padding:8px;border:0;border-radius:var(--rm);background:var(--fill);text-align:left;cursor:pointer;overflow:hidden;transition:background-color .2s}
+.day:hover{background:var(--fill2)}
+.day.out{opacity:.45}
+.day.sel{box-shadow:inset 0 0 0 1.5px var(--ink);background:#fff}
+.dn{font-size:13px;font-weight:600;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
+.day.now .dn{background:var(--ink);color:#fff}
+.ev{font-size:11.5px;line-height:1.3;padding:3px 7px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.termin,.ev.meeting{background:var(--anl);color:var(--anlT)}.ev.aufgabe{background:var(--wait);color:var(--waitT)}.ev.done{opacity:.5;text-decoration:line-through}
+.more{font-size:11.5px;color:var(--soft);padding:0 7px}
+.vs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#fff;box-shadow:var(--sh)}
+.vs button{height:34px;min-width:34px;padding:0 12px;border:0;border-radius:10px;background:transparent;font-size:13.5px;cursor:pointer}
+.vs button:hover{background:var(--fill)}
+/* Meldung */
+.flash{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .3s}
+.flash::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.flash.show{opacity:1}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.s3,.tile.s4{grid-column:span 2}.kgrid,.links,.chtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.r{grid-template-columns:36px minmax(0,1fr) 96px 120px}.r .hide{display:none}.form,.ed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.shell{display:block}.zs{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px}.znav{flex-direction:row;overflow-x:auto;max-width:100%}.znav a{flex:none}.ngrp,.znote{display:none}.newbtn{height:38px;padding:0 16px}main{padding:24px 16px 64px}h1{font-size:26px}.h1b{font-size:28px}}
+@media (max-width:640px){.bento,.kgrid,.links,.chtiles,.form,.ed{grid-template-columns:minmax(0,1fr)}.tile.s1,.tile.s2,.tile.s3,.tile.s4,.w2{grid-column:auto}.r,.r.c4{grid-template-columns:36px minmax(0,1fr) 96px}.r .m2,.r.c4 .m{display:none}.r.c3{grid-template-columns:80px minmax(0,1fr)}.r.c3>.bo{display:none}.day{min-height:56px;padding:5px}.ev{font-size:0;height:6px;padding:0;border-radius:3px}.more{display:none}.wd{padding:0 2px}.hbox{flex-direction:column;align-items:stretch;padding:8px}.hbox input{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="zs" aria-label="Navigation">
+<div class="zbrand"><span class="zlogo">e_</span><span class="sep"></span><b>Team</b></div>
+<a class="newbtn" href="#start" data-new="1">+ Neu</a>
+<nav class="znav" id="nav" aria-label="Bereiche"></nav>
+<p class="znote">Alles hier ist für das ganze Team sichtbar. Änderungen erscheinen bei allen sofort.</p>
+</aside>
+<main id="main" aria-live="polite"><div class="col"><p class="empty">Wird geladen …</p></div></main>
+</div>
+<div class="flash" id="flash" role="status"></div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => iso(new Date());
+const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const fmt = d => d ? new Date(d + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'short' }) : '';
+const COLS = ['aufgaben','kunden','fragen','entscheidungen','meetings','wissen','termine'];
+const S = { route: 'start', filter: 'offen', open: null, err: '', loaded: false, stale: false, readOnly: false, me: null, names: {}, cal: { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() } };
+COLS.forEach(c => S[c] = []);
+let db = null, user = null;
+
+const IC = {
+  start: 'M4 11l8-7 8 7v9H4z',
+  aufgaben: 'M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10',
+  kalender: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
+  fragen: 'M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 19h.01',
+  meetings: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
+  kunden: 'M4 20V8l8-4 8 4v12M9 20v-6h6v6',
+  entscheidungen: 'M5 12l5 5 9-10',
+  wissen: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5'
+};
+const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const NAV = [['start','Start'],'Arbeit',['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['entscheidungen','Entscheidungen'],['wissen','Wissen']];
+
+let flashT = 0;
+function flash(msg){ const t = $('#flash'); t.textContent = msg; t.classList.add('show'); clearTimeout(flashT); flashT = setTimeout(() => t.classList.remove('show'), 2600); }
+const kname = id => (S.kunden.find(k => k.id === id) || {}).name || '';
+const pname = id => id ? (S.names[id] || 'Jemand') : '';
+const stTxt = { offen: 'Offen', arbeit: 'In Arbeit', erledigt: 'Erledigt' };
+const openTasks = () => S.aufgaben.filter(t => t.status !== 'erledigt');
+const dueSoon = () => openTasks().filter(t => t.faellig && t.faellig <= inDays(7)).sort((a, b) => a.faellig.localeCompare(b.faellig));
+const openQs = () => S.fragen.filter(f => f.status !== 'beantwortet');
+
+/* ---------- Schreiben ---------- */
+async function write(col, id, data, msg){
+  if (!db) { flash('Ohne Anmeldung lässt sich nichts speichern.'); return false; }
+  try {
+    if (id) await db.doc(col + '/' + id).update(data); else await db.collection(col).add(data);
+    if (msg) flash(msg); return true;
+  } catch (e) {
+    if (e && e.code === 'invalid_argument' && !id) { S.readOnly = true; render(); flash('Du kannst hier nur lesen.'); }
+    else if (e && e.code === 'quota_exceeded') flash('Die Datenbank ist voll. Lösche alte Einträge.');
+    else flash('Speichern hat nicht geklappt. Versuch es nochmals.');
+    return false;
+  }
+}
+async function remove(col, id, msg){ if (!db) return; try { await db.doc(col + '/' + id).delete(); flash(msg); } catch (e) { flash('Löschen hat nicht geklappt.'); } }
+
+/* ---------- Bausteine ---------- */
+const kundeOpts = sel => '<option value="">Kein Kunde</option>' + S.kunden.map(k => `<option value="${esc(k.id)}"${k.id === sel ? ' selected' : ''}>${esc(k.name)}</option>`).join('');
+const werOpts = sel => '<option value="">Niemand</option>' + Object.keys(S.names).map(id => `<option value="${esc(id)}"${id === sel ? ' selected' : ''}>${esc(S.names[id])}</option>`).join('');
+const hd = (t, sub, extra = '') => `<div class="hd"><div><h1>${t}</h1><p class="sub">${sub}</p></div>${extra}</div>`;
+const askBox = (id, ph, btn) => `<form class="hbox${S.err === id ? ' err' : ''}" data-ask="${id}"><label for="${id}" style="position:absolute;left:-9999px">${esc(ph)}</label><input id="${id}" placeholder="${esc(ph)}" autocomplete="off"><button class="bb" type="submit">${btn}</button></form>${S.err === id ? '<span class="needmsg">Schreib zuerst etwas hinein, ein Satz reicht.</span>' : ''}`;
+const dueTag = t => { if (!t.faellig) return '<span class="pl quiet">–</span>'; const late = t.faellig < today() && t.status !== 'erledigt', soon = t.faellig <= inDays(7) && t.status !== 'erledigt'; return `<span class="pl ${soon ? 'need' : 'quiet'}">${late ? 'überfällig · ' : ''}${esc(fmt(t.faellig))}</span>`; };
+
+function taskRow(t){
+  const open = S.open === 'a:' + t.id, st = t.status || 'offen';
+  return `<div class="r ${st === 'erledigt' ? 'done' : ''}">
+<button class="sdot ${st}" data-cycle="${esc(t.id)}" aria-label="Status: ${stTxt[st]}. Klicken schaltet weiter." title="${stTxt[st]}"><i></i></button>
+<span class="t"><b>${esc(t.titel)}</b><span>${stTxt[st]}${t.bereich ? ' · ' + esc(t.bereich) : ''}</span></span>
+<span class="m hide">${esc(kname(t.kunde)) || '–'}</span>
+<span class="m hide m2">${esc(pname(t.wer)) || '–'}</span>
+${dueTag(t)}
+<button class="bo sm" data-open="a:${esc(t.id)}">${open ? 'Schliessen' : 'Bearbeiten'}</button>
+${open ? `<form class="ed" data-save-task="${esc(t.id)}">
+<label class="w2">Aufgabe<input class="in" name="titel" value="${esc(t.titel)}"></label>
+<label>Kunde<select class="in" name="kunde">${kundeOpts(t.kunde)}</select></label>
+<label>Wer<select class="in" name="wer">${werOpts(t.wer)}</select></label>
+<label>Fällig<input class="in" type="date" name="faellig" value="${esc(t.faellig || '')}"></label>
+<label>Bereich<select class="in" name="bereich">${['','Produkt','Design','Technik','Vertrieb','Organisation'].map(b => `<option${b === (t.bereich || '') ? ' selected' : ''} value="${b}">${b || 'Kein Bereich'}</option>`).join('')}</select></label>
+<span class="acts w2"><button class="bb sm" type="submit">Speichern</button><button class="bo sm" type="button" data-del="aufgaben:${esc(t.id)}">Löschen</button></span>
+</form>` : ''}
+</div>`;
+}
+
+/* ---------- Ansichten ---------- */
+const V = {};
+const KIND = { termin: 'Termin', meeting: 'Meeting', aufgabe: 'Frist' };
+function dayItems(d){
+  return [
+    ...S.termine.filter(t => t.datum === d).map(t => ({ k: 'termin', id: t.id, titel: t.titel, zeit: t.zeit || '' })),
+    ...S.meetings.filter(m => m.datum === d).map(m => ({ k: 'meeting', id: m.id, titel: m.titel, zeit: m.zeit || '' })),
+    ...S.aufgaben.filter(a => a.faellig === d).map(a => ({ k: 'aufgabe', id: a.id, titel: a.titel, zeit: '', done: a.status === 'erledigt' }))
+  ].sort((a, b) => (a.zeit || '99').localeCompare(b.zeit || '99'));
+}
+const nextEvent = () => [...S.termine, ...S.meetings].filter(x => x.datum && x.datum >= today()).sort((a, b) => (a.datum + (a.zeit || '')).localeCompare(b.datum + (b.zeit || '')))[0];
+const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend'; };
+
+V.start = () => {
+  const due = dueSoon(), qs = openQs(), nx = nextEvent();
+  const ents = S.entscheidungen.slice().sort((a, b) => (b.datum || '').localeCompare(a.datum || '')).slice(0, 3);
+  return `<div class="bento">
+<section class="tile s4" aria-label="Festhalten"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="font-size:40px;line-height:1.05">${greet()}, Team.</h1><div class="h1b">Was steht an?</div></div><span class="lbl">Ein Satz reicht · wird zur Aufgabe</span></div>
+${askBox('quick', 'z. B. Offene Fragen an megasoft bis Freitag schicken', 'Festhalten')}
+<div class="chs">${['Hero-Bild für megasoft generieren','Pitch-Termin mit megasoft vereinbaren','Lotti mit megasoft abstimmen'].map(x => `<button class="ch" data-fill="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>
+<section class="tile s2 anl"><div class="th"><span>Das steht an</span><span>${nx ? esc(KIND[S.termine.includes(nx) ? 'termin' : 'meeting']) : ''}</span></div>
+${nx ? `<b class="big">${esc(nx.titel)}</b><span style="font-size:14px;color:var(--anlT)">${esc(new Date(nx.datum + 'T12:00').toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' }))}${nx.zeit ? ', ' + esc(nx.zeit) + ' Uhr' : ''}</span>` : '<b class="big">Noch kein Termin geplant.</b><span style="font-size:14px;color:var(--anlT)">Trag den nächsten Termin im Kalender ein, dann steht er hier.</span>'}
+<a class="bb sm" href="#kalender" style="align-self:flex-start;margin-top:auto">Zum Kalender</a></section>
+<section class="tile s2 wait"><div class="th"><span>Wartet auf euch</span><span>${due.length || ''}</span></div>
+${due.length ? due.slice(0, 3).map(t => `<div class="wrow"><span class="t"><b>${esc(t.titel)}</b><span>${t.faellig < today() ? 'überfällig seit ' : 'fällig am '}${esc(fmt(t.faellig))}${t.kunde ? ' · ' + esc(kname(t.kunde)) : ''}</span></span><button class="bb sm" data-done="${esc(t.id)}">Erledigt</button></div>`).join('') : '<div class="wrow"><span class="t"><b>Alles im Griff.</b><span>Nichts mit Frist in den nächsten 7 Tagen.</span></span></div>'}
+${due.length > 3 ? `<a href="#aufgaben" style="margin-top:auto;font-size:12.5px;color:var(--waitT)">Alle ${due.length} ansehen</a>` : ''}</section>
+<section class="tile s1 brand"><div class="th"><span>Unsere Marke</span></div><div class="num">〃</div><span style="font-size:13px;color:var(--brandT)">Die EADEM-Matrix: sieben Fragen, aus denen alles entsteht.</span><a class="bo sm" href="https://claude.ai/artifact/KUsSFDUhrLUBG2JizCFRTo" target="_blank" rel="noopener" style="margin-top:auto;align-self:flex-start;background:rgba(255,255,255,.7)">Öffnen ↗</a></section>
+<section class="tile s3"><div class="th"><span>Offene Fragen an Kunden</span><a href="#fragen" class="lk">Alle ${qs.length}</a></div>
+${qs.length ? qs.slice(0, 3).map(f => `<div class="wrow"><span class="t"><b>${esc(f.frage)}</b><span>${esc(kname(f.kunde))}${f.anWen ? ' · an ' + esc(f.anWen) : ''}</span></span><button class="bo sm" data-goq="${esc(f.id)}">Antworten</button></div>`).join('') : '<div class="wrow"><span class="t"><b>Alles beantwortet.</b></span></div>'}</section>
+<section class="tile s2"><div class="th"><span>Kunden</span><a href="#kunden" class="lk">Alle</a></div>
+<div class="chtiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${S.kunden.map(k => `<a class="chtile" href="#kunden"><span class="ic">${svg('kunden', 17)}</span><span style="display:flex;flex-direction:column;gap:2px"><b>${esc(k.name)}</b><span>${esc(k.stand)}</span></span></a>`).join('')}<a class="chtile" href="#kunden" style="background:transparent;box-shadow:inset 0 0 0 1.5px #D9D6CF;justify-content:center;align-items:center;color:var(--soft)"><b style="font-weight:500">+ Neuer Kunde</b></a></div></section>
+<section class="tile s2"><div class="th"><span>Zuletzt entschieden</span><a href="#entscheidungen" class="lk">Alle</a></div>
+${ents.length ? ents.map(e => `<div class="wrow"><span class="t"><b>${esc(e.was)}</b><span>${esc(fmt(e.datum))}</span></span></div>`).join('') : '<div class="wrow"><span class="t"><b>Noch nichts festgehalten.</b></span></div>'}</section>
+</div>`;
+};
+
+V.aufgaben = () => {
+  const f = S.filter, wk = inDays(7);
+  const list = S.aufgaben.filter(t => f === 'alle' || (f === 'offen' && t.status !== 'erledigt') || (f === 'woche' && t.status !== 'erledigt' && t.faellig && t.faellig <= wk) || (f === 'mir' && t.wer && t.wer === S.me && t.status !== 'erledigt') || (f === 'erledigt' && t.status === 'erledigt'))
+    .sort((a, b) => (a.faellig || '9999').localeCompare(b.faellig || '9999'));
+  return hd('Aufgaben', 'Ein Klick auf den Kreis schaltet weiter: offen, in Arbeit, erledigt.') + askBox('newTask', 'Neue Aufgabe, ein Satz reicht', 'Hinzufügen') + `
+<div class="chs" role="group" aria-label="Filter">${[['offen','Offen'],['woche','Diese Woche'],['mir','Mir zugewiesen'],['erledigt','Erledigt'],['alle','Alle']].map(([k, l]) => `<button class="ch" data-filter="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+<div class="rows">${list.map(taskRow).join('') || '<p class="empty">Hier ist nichts. Lege oben eine Aufgabe an.</p>'}</div>`;
+};
+
+V.kalender = () => {
+  const { y, m, sel } = S.cal, first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
+  const title = first.toLocaleDateString('de-CH', { month: 'long', year: 'numeric' });
+  const cells = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+  const weeks = cells[35].getMonth() !== m ? 5 : 6, items = dayItems(sel);
+  return hd(`<span style="text-transform:capitalize">${esc(title)}</span>`, 'Termine und Meetings in Blau, Fristen von Aufgaben in Lime. Klick auf einen Tag, um zu sehen, was ansteht, oder etwas einzutragen.',
+    `<div class="vs"><button data-cal="-1" aria-label="Vorheriger Monat">‹</button><button data-cal="0">Heute</button><button data-cal="1" aria-label="Nächster Monat">›</button></div>`) + `
+<section class="card2"><div class="cal" aria-label="${esc(title)}">
+${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w => `<span class="wd">${w}</span>`).join('')}
+${cells.slice(0, weeks * 7).map(d => { const k = iso(d), it = dayItems(k);
+  return `<button class="day${d.getMonth() !== m ? ' out' : ''}${k === today() ? ' now' : ''}${k === sel ? ' sel' : ''}" data-day="${k}" aria-label="${esc(d.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' }))}, ${it.length} Einträge"><span class="dn">${d.getDate()}</span>${it.slice(0, 3).map(x => `<span class="ev ${x.k}${x.done ? ' done' : ''}">${x.zeit ? esc(x.zeit) + ' ' : ''}${esc(x.titel)}</span>`).join('')}${it.length > 3 ? `<span class="more">+${it.length - 3} weitere</span>` : ''}</button>`; }).join('')}
+</div></section>
+<section class="card2"><div class="th"><span>${esc(new Date(sel + 'T12:00').toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</span></div>
+<div class="rows" style="box-shadow:none;background:var(--fill)">${items.map(x => `<div class="r c3"><span class="pl ${x.k === 'aufgabe' ? 'need' : 'anl'}">${KIND[x.k]}</span><span class="t"><b${x.done ? ' style="text-decoration:line-through;color:var(--soft)"' : ''}>${esc(x.titel)}</b><span>${x.zeit ? esc(x.zeit) + ' Uhr' : x.k === 'aufgabe' ? (x.done ? 'erledigt' : 'fällig') : 'ganztägig'}</span></span>${x.k === 'termin' ? `<button class="bo sm" data-del="termine:${esc(x.id)}" style="background:#fff">Löschen</button>` : `<a class="bo sm" href="#${x.k === 'aufgabe' ? 'aufgaben' : 'meetings'}" style="background:#fff">Öffnen</a>`}</div>`).join('') || '<p class="empty">An diesem Tag steht nichts an.</p>'}</div>
+<form class="form" data-new-cal="1">
+<label class="w2">Was?<input class="in" name="titel" placeholder="z. B. Pitch bei megasoft"></label>
+<label>Art<select class="in" name="art"><option value="termin">Termin</option><option value="meeting">Meeting</option><option value="aufgabe">Aufgabe mit Frist</option></select></label>
+<label>Zeit<input class="in" type="time" name="zeit"></label>
+<span class="w4"><button class="bb" type="submit">Am ${esc(fmt(sel))} eintragen</button></span></form></section>`;
+};
+
+V.fragen = () => {
+  const qs = S.fragen.slice().sort((a, b) => (a.status === 'beantwortet') - (b.status === 'beantwortet') || (b.erstellt || '').localeCompare(a.erstellt || ''));
+  return hd('Offene Fragen', 'Was ihr von Kunden noch wissen müsst. Beantwortet heisst: Die Antwort steht dabei.') + `
+<section class="card2"><form class="form" data-new-frage="1">
+<label class="w2">Frage<input class="in" name="frage" placeholder="z. B. Welches Newsletter-Tool nutzt ihr?"></label>
+<label>Kunde<select class="in" name="kunde">${kundeOpts('')}</select></label>
+<label>An wen<input class="in" name="anWen" placeholder="z. B. Marketing"></label>
+<span class="w4"><button class="bb" type="submit">Frage festhalten</button></span></form></section>
+<div class="rows">${qs.map(q => { const open = S.open === 'f:' + q.id, done = q.status === 'beantwortet';
+  return `<div class="r c4 ${done ? 'done' : ''}" id="q-${esc(q.id)}"><span class="sdot ${done ? 'erledigt' : ''}" aria-hidden="true"><i></i></span>
+<span class="t"><b>${esc(q.frage)}</b><span>${done ? 'Antwort: ' + esc(q.antwort || '–') : esc(q.anWen ? 'an ' + q.anWen : 'offen')}</span></span>
+<span class="m">${esc(kname(q.kunde)) || '–'}</span>
+<button class="bo sm" data-open="f:${esc(q.id)}">${open ? 'Schliessen' : done ? 'Ändern' : 'Antworten'}</button>
+${open ? `<form class="ed" data-save-frage="${esc(q.id)}"><label class="w4">Antwort<input class="in" name="antwort" value="${esc(q.antwort || '')}" placeholder="Was hat der Kunde gesagt?"></label>
+<span class="acts w4"><button class="bb sm" type="submit">Als beantwortet speichern</button>${done ? `<button class="bo sm" type="button" data-reopen="${esc(q.id)}">Wieder öffnen</button>` : ''}<button class="bo sm" type="button" data-del="fragen:${esc(q.id)}">Löschen</button></span></form>` : ''}</div>`; }).join('') || '<p class="empty">Keine Fragen.</p>'}</div>`;
+};
+
+V.meetings = () => {
+  const ms = S.meetings.slice().sort((a, b) => (b.datum || '').localeCompare(a.datum || ''));
+  return hd('Meetings', 'Datum, Notizen und was daraus folgt. Aufgaben trägst du direkt bei den Aufgaben ein.') + `
+<section class="card2"><form class="form" data-new-meeting="1">
+<label class="w2">Titel<input class="in" name="titel" placeholder="z. B. Pitch-Vorbereitung megasoft"></label>
+<label>Datum<input class="in" type="date" name="datum" value="${today()}"></label>
+<span><button class="bb" type="submit" style="width:100%">Meeting anlegen</button></span></form></section>
+${ms.map(m => { const open = S.open === 'm:' + m.id, soon = m.datum >= today();
+  return `<section class="card2"><div class="hd"><div><span class="pl ${soon ? 'anl' : 'quiet'}">${esc(fmt(m.datum))}${m.zeit ? ' · ' + esc(m.zeit) : ''}${soon ? ' · steht an' : ''}</span><h2>${esc(m.titel)}</h2></div><button class="bo sm" data-open="m:${esc(m.id)}">${open ? 'Schliessen' : 'Notizen'}</button></div>
+${open ? `<form class="form" data-save-meeting="${esc(m.id)}"><label class="w4">Notizen<textarea class="in" name="notizen">${esc(m.notizen || '')}</textarea></label><span class="acts w4"><button class="bb sm" type="submit">Speichern</button><button class="bo sm" type="button" data-del="meetings:${esc(m.id)}">Löschen</button></span></form>` : (m.notizen ? `<p style="white-space:pre-line">${esc(m.notizen)}</p>` : '<p class="lbl">Noch keine Notizen.</p>')}</section>`; }).join('') || '<p class="empty">Noch kein Meeting.</p>'}`;
+};
+
+V.kunden = () => hd('Kunden', 'Wo jeder Kunde steht und was als Nächstes kommt.') + `
+<div class="kgrid">${S.kunden.map(k => {
+  const at = openTasks().filter(t => t.kunde === k.id).length, aq = openQs().filter(f => f.kunde === k.id).length, open = S.open === 'k:' + k.id;
+  return `<section class="card2"><span class="pl anl">${esc(k.stand)}</span><h2>${esc(k.name)}</h2>
+<p><span class="lbl">Nächster Schritt</span><br>${esc(k.naechster || '–')}</p>
+<div class="chs"><a class="ch" href="#aufgaben">${at} offene Aufgaben</a><a class="ch" href="#fragen">${aq} offene Fragen</a></div>
+${/^https:\/\//.test(k.link || '') ? `<a class="lk" href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.link.replace(/^https:\/\//, ''))} ↗</a>` : ''}
+<button class="bo sm" style="align-self:flex-start" data-open="k:${esc(k.id)}">${open ? 'Schliessen' : 'Bearbeiten'}</button>
+${open ? `<form class="form" data-save-kunde="${esc(k.id)}" style="grid-template-columns:minmax(0,1fr)"><label>Stand<input class="in" name="stand" value="${esc(k.stand)}"></label><label>Nächster Schritt<input class="in" name="naechster" value="${esc(k.naechster || '')}"></label><span class="acts"><button class="bb sm" type="submit">Speichern</button><button class="bo sm" type="button" data-del="kunden:${esc(k.id)}">Löschen</button></span></form>` : ''}
+</section>`; }).join('')}
+<section class="card2" style="background:var(--brand);box-shadow:none"><div class="th" style="color:var(--brandT)"><span>Neuer Kunde</span></div><form class="form" data-new-kunde="1" style="grid-template-columns:minmax(0,1fr)"><label>Name<input class="in" name="name" placeholder="Firma" style="background:rgba(255,255,255,.75)"></label><label>Stand<input class="in" name="stand" placeholder="z. B. Erstgespräch" style="background:rgba(255,255,255,.75)"></label><span><button class="bb" type="submit">Kunde anlegen</button></span></form></section>
+</div>`;
+
+V.entscheidungen = () => {
+  const es = S.entscheidungen.slice().sort((a, b) => (b.datum || '').localeCompare(a.datum || ''));
+  return hd('Entscheidungen', 'Was gilt, seit wann und warum. Damit niemand dieselbe Diskussion zweimal führt.') + `
+<section class="card2"><form class="form" data-new-ent="1">
+<label class="w2">Entscheidung<input class="in" name="was" placeholder="Was gilt ab jetzt?"></label>
+<label class="w2">Warum<input class="in" name="warum" placeholder="Ein Satz Begründung"></label>
+<span class="w4"><button class="bb" type="submit">Festhalten</button></span></form></section>
+<div class="rows">${es.map(e => `<div class="r c3"><span class="pl quiet">${esc(fmt(e.datum))}</span><span class="t"><b>${esc(e.was)}</b><span>${esc(e.warum || '')}</span></span><button class="bo sm" data-del="entscheidungen:${esc(e.id)}">Löschen</button></div>`).join('') || '<p class="empty">Noch nichts festgehalten.</p>'}</div>`;
+};
+
+V.wissen = () => hd('Wissen', 'Alles, was ihr immer wieder braucht: Marke, Konzept, Prototypen. Links öffnen sich in einem neuen Tab.') + `
+<div class="links">${S.wissen.slice().sort((a, b) => (a.art || '').localeCompare(b.art || '') || (a.titel || '').localeCompare(b.titel || '')).map(w => /^https:\/\//.test(w.url || '') ? `<a class="chtile" style="background:#fff;box-shadow:var(--sh)" href="${esc(w.url)}" target="_blank" rel="noopener"><span class="ic" style="background:var(--fill)">${svg('wissen', 17)}</span><span style="display:flex;flex-direction:column;gap:2px"><span>${esc(w.art || '')}</span><b>${esc(w.titel)} ↗</b><span>${esc(w.beschreibung || '')}</span></span></a>` : '').join('') || '<p class="empty">Noch keine Links.</p>'}</div>
+<section class="card2"><div class="th"><span>Link hinzufügen</span></div><form class="form" data-new-link="1">
+<label>Titel<input class="in" name="titel"></label><label class="w2">Adresse<input class="in" name="url" placeholder="https://…"></label><label>Art<input class="in" name="art" placeholder="z. B. Prototyp"></label>
+<span class="w4"><button class="bb" type="submit">Link speichern</button></span></form></section>`;
+
+function render(){
+  const nA = dueSoon().length, nF = openQs().length;
+  $('#nav').innerHTML = NAV.map(x => typeof x === 'string' ? `<span class="ngrp">${x}</span>` : `<a href="#${x[0]}"${S.route === x[0] ? ' aria-current="page"' : ''}><span>${svg(x[0])}${x[1]}</span><span class="n">${x[0] === 'aufgaben' && nA ? nA : x[0] === 'fragen' && nF ? nF : ''}</span></a>`).join('');
+  let pre = '';
+  if (!db && S.loaded) pre = '<p class="note">Melde dich bei Claude an, damit du die gemeinsamen Daten des Teams siehst und bearbeiten kannst.</p>';
+  else if (S.stale) pre = '<p class="note">Die Daten lassen sich gerade nicht laden. Was du siehst, ist vielleicht nicht aktuell.</p>';
+  if (S.readOnly) pre += '<p class="note">Du kannst hier nur lesen. Wer bearbeiten soll, braucht mindestens die Rolle «Mitwirkende».</p>';
+  const focus = document.activeElement && document.activeElement.id, val = focus && document.getElementById(focus) && document.getElementById(focus).value;
+  $('#main').innerHTML = `<div class="col">${pre}${S.loaded || !db ? (V[S.route] || V.start)() : '<p class="empty">Wird geladen …</p>'}</div>`;
+  const el = focus && document.getElementById(focus); if (el) { if (val != null && 'value' in el) el.value = val; el.focus(); }
+}
+
+/* ---------- Ereignisse ---------- */
+function route(){ const r = (location.hash || '#start').slice(1); S.route = V[r] ? r : 'start'; S.open = null; S.err = ''; render(); window.scrollTo(0, 0); }
+window.addEventListener('hashchange', route);
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button,a'); if (!b) return;
+  if (b.dataset.new) { e.preventDefault(); if (S.route !== 'start') location.hash = 'start'; setTimeout(() => { const q = $('#quick'); if (q) q.focus(); }, 40); return; }
+  if (b.dataset.fill) { const q = $('#quick'); q.value = b.dataset.fill; q.focus(); return; }
+  if (b.dataset.filter) { S.filter = b.dataset.filter; render(); return; }
+  if (b.dataset.open) { S.open = S.open === b.dataset.open ? null : b.dataset.open; render(); return; }
+  if (b.dataset.goq) { location.hash = 'fragen'; setTimeout(() => { S.open = 'f:' + b.dataset.goq; render(); const r = document.getElementById('q-' + b.dataset.goq); if (r) r.scrollIntoView({ block: 'center' }); }, 40); return; }
+  if (b.dataset.done) { await write('aufgaben', b.dataset.done, { status: 'erledigt' }, 'Erledigt. Gut gemacht.'); return; }
+  if (b.dataset.cycle) { const t = S.aufgaben.find(x => x.id === b.dataset.cycle); if (!t) return; const nx = { offen: 'arbeit', arbeit: 'erledigt', erledigt: 'offen' }[t.status || 'offen']; await write('aufgaben', t.id, { status: nx }, 'Status: ' + stTxt[nx]); return; }
+  if (b.dataset.cal) { const n = +b.dataset.cal; if (n === 0) { const d = new Date(); S.cal.y = d.getFullYear(); S.cal.m = d.getMonth(); S.cal.sel = today(); } else { const d = new Date(S.cal.y, S.cal.m + n, 1); S.cal.y = d.getFullYear(); S.cal.m = d.getMonth(); } render(); return; }
+  if (b.dataset.day) { S.cal.sel = b.dataset.day; const d = new Date(b.dataset.day + 'T12:00'); if (d.getMonth() !== S.cal.m) { S.cal.y = d.getFullYear(); S.cal.m = d.getMonth(); } render(); return; }
+  if (b.dataset.reopen) { await write('fragen', b.dataset.reopen, { status: 'offen' }, 'Frage ist wieder offen.'); S.open = null; render(); return; }
+  if (b.dataset.del) { const [c, id] = b.dataset.del.split(':'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Wirklich löschen?'; return; } S.open = null; await remove(c, id, 'Gelöscht.'); render(); }
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, d = Object.fromEntries(new FormData(f)), now = new Date().toISOString();
+  const need = (v, field) => { if (String(v || '').trim()) return true; const i = f.querySelector('[name=' + field + ']'); if (i) { i.classList.remove('needin'); void i.offsetWidth; i.classList.add('needin'); i.placeholder = 'Bitte ausfüllen'; i.focus(); } flash('Da fehlt noch etwas.'); return false; };
+  if (f.dataset.ask) { const i = f.querySelector('input'), v = i.value.trim(); if (!v) { S.err = f.dataset.ask; render(); $('#' + f.dataset.ask).focus(); return; } S.err = ''; if (await write('aufgaben', null, { titel: v, status: 'offen', kunde: '', wer: '', faellig: '', bereich: '', erstellt: now }, 'Aufgabe festgehalten.')) { const n = $('#' + f.dataset.ask); if (n) n.value = ''; } return; }
+  if (f.dataset.saveTask) { if (!need(d.titel, 'titel')) return; await write('aufgaben', f.dataset.saveTask, { titel: d.titel.trim(), kunde: d.kunde, wer: d.wer, faellig: d.faellig, bereich: d.bereich }, 'Gespeichert.'); S.open = null; render(); return; }
+  if (f.dataset.newFrage) { if (!need(d.frage, 'frage')) return; if (await write('fragen', null, { frage: d.frage.trim(), kunde: d.kunde, anWen: d.anWen.trim(), status: 'offen', antwort: '', erstellt: now }, 'Frage festgehalten.')) f.reset(); return; }
+  if (f.dataset.saveFrage) { if (!need(d.antwort, 'antwort')) return; await write('fragen', f.dataset.saveFrage, { antwort: d.antwort.trim(), status: 'beantwortet' }, 'Als beantwortet gespeichert.'); S.open = null; render(); return; }
+  if (f.dataset.newMeeting) { if (!need(d.titel, 'titel')) return; if (await write('meetings', null, { titel: d.titel.trim(), datum: d.datum || today(), zeit: '', notizen: '', erstellt: now }, 'Meeting angelegt.')) f.reset(); return; }
+  if (f.dataset.saveMeeting) { await write('meetings', f.dataset.saveMeeting, { notizen: d.notizen }, 'Notizen gespeichert.'); S.open = null; render(); return; }
+  if (f.dataset.newKunde) { if (!need(d.name, 'name')) return; if (await write('kunden', null, { name: d.name.trim(), stand: d.stand.trim() || 'Neu', naechster: '', link: '', erstellt: now }, 'Kunde angelegt.')) f.reset(); return; }
+  if (f.dataset.saveKunde) { await write('kunden', f.dataset.saveKunde, { stand: d.stand.trim(), naechster: d.naechster.trim() }, 'Gespeichert.'); S.open = null; render(); return; }
+  if (f.dataset.newEnt) { if (!need(d.was, 'was')) return; if (await write('entscheidungen', null, { was: d.was.trim(), warum: d.warum.trim(), datum: today(), erstellt: now }, 'Entscheidung festgehalten.')) f.reset(); return; }
+  if (f.dataset.newCal) { if (!need(d.titel, 'titel')) return; const t = d.titel.trim(), dt = S.cal.sel; let ok;
+    if (d.art === 'aufgabe') ok = await write('aufgaben', null, { titel: t, status: 'offen', kunde: '', wer: '', faellig: dt, bereich: '', erstellt: now }, 'Aufgabe mit Frist am ' + fmt(dt) + ' angelegt.');
+    else if (d.art === 'meeting') ok = await write('meetings', null, { titel: t, datum: dt, zeit: d.zeit || '', notizen: '', erstellt: now }, 'Meeting am ' + fmt(dt) + ' angelegt.');
+    else ok = await write('termine', null, { titel: t, datum: dt, zeit: d.zeit || '', erstellt: now }, 'Termin am ' + fmt(dt) + ' eingetragen.');
+    if (ok) f.reset(); return; }
+  if (f.dataset.newLink) { if (!need(d.titel, 'titel')) return; if (!/^https:\/\//.test(d.url.trim())) { need('', 'url'); flash('Die Adresse muss mit https:// beginnen.'); return; } if (await write('wissen', null, { titel: d.titel.trim(), url: d.url.trim(), art: d.art.trim(), beschreibung: '' }, 'Link gespeichert.')) f.reset(); }
+});
+
+/* ---------- Daten ---------- */
+let peopleBusy = false;
+async function people(){
+  if (!user || peopleBusy) return; peopleBusy = true;
+  try {
+    const me = await user.me(); S.me = me && (me.id || me);
+    const hits = await user.search('').catch(() => []);
+    const ids = new Set([S.me, ...(hits || []).map(h => h && h.id), ...S.aufgaben.map(t => t.wer)].filter(x => typeof x === 'string' && x));
+    const ps = await user.profiles([...ids]);
+    ids.forEach(id => { const p = ps && ps[id]; S.names[id] = (p && p.name) || (id === S.me ? 'Ich' : 'Jemand'); });
+    render();
+  } catch (e) {} finally { peopleBusy = false; }
+}
+(async () => {
+  route();
+  try { [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) {}
+  if (!db) { S.loaded = true; render(); return; }
+  const pending = new Set(COLS);
+  const timer = setTimeout(() => { S.stale = true; S.loaded = true; render(); }, 10000);
+  COLS.forEach(c => db.collection(c).onSnapshot(snap => {
+    S[c] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!snap.metadata.fromCache) pending.delete(c);
+    if (!pending.size) { clearTimeout(timer); S.stale = false; }
+    S.loaded = true; render();
+    if (c === 'aufgaben' && S.aufgaben.some(t => t.wer && !S.names[t.wer])) people();
+  }, () => { clearTimeout(timer); S.stale = true; S.loaded = true; render(); }));
+  people();
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>megasoft Software beschaffen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1C39A7}a:hover{color:#0C1D6B}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nav{display:flex;gap:28px}
+input,select,textarea{font:inherit}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:minmax(0,1fr)}.nav{display:none}}
+@media (max-width:640px){.wrap{padding:0 20px}.f2{grid-template-columns:minmax(0,1fr)}.h1{font-size:38px !important}}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #1A1A1A; font-family: 'Inter', Arial, sans-serif; font-size: 17px; line-height: 1.55">
+
+<header class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 88px">
+<a href="Main-Illustriert.dc.html" style="display: flex"><img src="/_blob/7555c0faeafff109903f7a2eeaaa104d" alt="megasoft, zur Startseite" style="height: 44px; width: 189px; object-fit: contain"></a>
+<nav class="nav" aria-label="Hauptnavigation" style="font-size: 16px; font-weight: 600">
+<a href="Main-Illustriert.dc.html#loesungen" style="color: #1A1A1A; text-decoration: none">Lösungen</a>
+<a href="Lizenzen.dc.html" aria-current="page" style="color: #1C39A7; text-decoration: none">Service</a>
+<a href="Sicherheit.dc.html" style="color: #1A1A1A; text-decoration: none">megasoft® IT-Service</a>
+<a href="Main-Illustriert.dc.html#aktuell" style="color: #1A1A1A; text-decoration: none">Magazin</a>
+<a href="Main-Illustriert.dc.html#events" style="color: #1A1A1A; text-decoration: none">Events</a>
+<a href="Hersteller.dc.html" style="color: #1A1A1A; text-decoration: none">Hersteller</a>
+</nav>
+<a href="Main-Illustriert.dc.html#kontakt" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: #0C1D6B; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap">Kontakt</a>
+</header>
+
+<div class="wrap" style="padding-top: 8px; font-size: 14px; color: #4A4F63"><a href="Main-Illustriert.dc.html">Start</a> › Service › Lizenzbeschaffung</div>
+
+<section id="anfrage" class="wrap" style="padding-top: 32px; padding-bottom: 80px">
+<div class="g2">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h1 class="h1" style="margin: 0; font-family: 'Poppins', Arial, sans-serif; font-weight: 700; font-size: 52px; line-height: 1.08; letter-spacing: -1.2px; color: #0C1D6B">Lizenzbeschaffung: Sagen Sie uns, was Sie suchen.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A4266">Wir verstehen Ihre Anforderungen, schlagen passende Lösungen vor und beraten Sie bei der Auswahl. Auch wenn die Software in keiner Preisliste steht. Drei Angaben reichen für den Anfang.</p>
+<form style="display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 20px; background: #F2F4FA">
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0 0 10px; font-weight: 700; color: #0C1D6B">1 · Worum geht es?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+<button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}">{{k.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700; color: #0C1D6B">2 · Welche Software?</span>
+<div class="f2">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Software oder Hersteller<input placeholder="z. B. Microsoft 365 Business" style="height: 48px; padding: 0 14px; border: 1px solid #C9D0E6; border-radius: 10px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Anzahl Nutzer oder Geräte<input placeholder="z. B. 50" inputmode="numeric" style="height: 48px; padding: 0 14px; border: 1px solid #C9D0E6; border-radius: 10px; background: #FFFFFF"></label>
+</div>
+<span style="font-size: 14px; color: #4A4F63">Nicht sicher? Schreiben Sie einfach, wofür Sie die Software brauchen.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700; color: #0C1D6B">3 · Wie erreichen wir Sie?</span>
+<div class="f2">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Name und Firma<input style="height: 48px; padding: 0 14px; border: 1px solid #C9D0E6; border-radius: 10px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">E-Mail oder Telefon<input style="height: 48px; padding: 0 14px; border: 1px solid #C9D0E6; border-radius: 10px; background: #FFFFFF"></label>
+</div>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #3A4266"><input type="checkbox" style="width: 20px; height: 20px; margin-top: 2px"><span>Ich akzeptiere die AGB und die <a href="Main-Illustriert.dc.html#kontakt">Datenschutzerklärung</a>.</span></label>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; color: #0C1D6B; font-weight: 600">Danke. Ihre Anfrage ist da. Wir melden uns bei Ihnen.</div>
+</sc-if>
+<button type="button" onClick="{{send}}" style="align-self: flex-start; height: 54px; padding: 0 30px; border: 0; border-radius: 12px; background: #1C39A7; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">Anfrage senden</button>
+</form>
+</div>
+<aside style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 20px; background: #0C1D6B; color: #FFFFFF">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #B9C6FF">IHRE VORTEILE</span>
+<div style="display: flex; gap: 12px"><span style="font-weight: 700; color: #B9C6FF">✓</span><span>Weniger Kosten für Ihre Software.</span></div>
+<div style="display: flex; gap: 12px"><span style="font-weight: 700; color: #B9C6FF">✓</span><span>Bessere Leistung Ihrer IT-Systeme.</span></div>
+<div style="display: flex; gap: 12px"><span style="font-weight: 700; color: #B9C6FF">✓</span><span>Weniger Risiko bei Lizenzen und Verträgen.</span></div>
+<div style="display: flex; gap: 12px"><span style="font-weight: 700; color: #B9C6FF">✓</span><span>Über 35 Jahre am Markt, über 6.000 Kunden. TISAX®-zertifiziert.</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 20px; box-shadow: 0 0 0 1px #D9DEEF">
+<b style="color: #0C1D6B">Lieber direkt sprechen?</b>
+<a href="tel:+492173265060" style="font-family: 'Poppins', Arial, sans-serif; font-weight: 700; font-size: 26px; color: #0C1D6B; text-decoration: none">+49 2173 265 06 0</a>
+<a href="mailto:vertrieb@megasoft.de" style="font-weight: 600">vertrieb@megasoft.de</a>
+<span style="font-size: 14px; color: #4A4F63">Mo. bis Do. 08:00 bis 17:00 Uhr, Fr. 08:00 bis 15:00 Uhr</span>
+</div>
+</aside>
+</div>
+</section>
+
+<section id="verwalten" style="background: #F2F4FA; padding: 80px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1C39A7">LIZENZMANAGEMENT · LICENCE MANAGER</span>
+<h2 style="margin: 0; font-family: 'Poppins', Arial, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.15; color: #0C1D6B">Softwarenutzung legalisiert.</h2>
+<p style="margin: 0; font-size: 19px; color: #3A4266">Wir sorgen dafür, dass Ihre Softwarenutzung jederzeit lizenzkonform ist. Bei Standardsoftware wie Microsoft 365 genauso wie bei Branchenlösungen. Geschulte Mitarbeiter beraten Sie zur passenden Lizenzierung. Für Bestandskunden mit Rahmenverträgen auch als Lizenzüberwachung.</p>
+</div>
+<div class="g4">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 20px; background: #FFFFFF"><b style="font-size: 20px; color: #0C1D6B">Überblick</b><span style="color: #4A4F63">über alle Lizenzen im Unternehmen.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 20px; background: #FFFFFF"><b style="font-size: 20px; color: #0C1D6B">Keine Lizenzverstöße</b><span style="color: #4A4F63">weil Nutzung und Lizenz zusammenpassen.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 20px; background: #FFFFFF"><b style="font-size: 20px; color: #0C1D6B">Proaktive Hinweise</b><span style="color: #4A4F63">auf Veränderungen, die Sie betreffen.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 20px; background: #FFFFFF"><b style="font-size: 20px; color: #0C1D6B">Handlungsempfehlungen</b><span style="color: #4A4F63">für die passende Lizenzierung.</span></div>
+</div>
+<a href="#anfrage" style="align-self: flex-start; display: inline-flex; align-items: center; height: 54px; padding: 0 28px; border-radius: 12px; background: #0C1D6B; color: #FFFFFF; font-weight: 600; text-decoration: none">Zum Licence Manager beraten lassen</a>
+</div>
+</section>
+
+<section class="wrap" style="padding: 72px 40px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Poppins', Arial, sans-serif; font-weight: 700; font-size: 32px; color: #0C1D6B">Software Sourcing: Was, wenn es die passende Software noch gar nicht im Portfolio gibt?</h2>
+<div class="g3">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 20px; box-shadow: 0 0 0 1px #D9DEEF"><b style="font-size: 20px; color: #1C39A7">Einstieg</b><span style="color: #3A4266">Sie brauchen eine spezialisierte Software, aber sie steht in keiner Preisliste. Für uns ist das der Anfang der Suche.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 20px; box-shadow: 0 0 0 1px #D9DEEF"><b style="font-size: 20px; color: #1C39A7">Analyse</b><span style="color: #3A4266">Wir prüfen gemeinsam die Anforderungen und recherchieren passende Anbieter, auch außerhalb des Standards.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 20px; box-shadow: 0 0 0 1px #D9DEEF"><b style="font-size: 20px; color: #1C39A7">Umsetzung</b><span style="color: #3A4266">Wir übernehmen Kontaktaufnahme, Verhandlung und Lizenzierung.</span></div>
+</div>
+</div>
+</section>
+
+<footer style="background: #08144D; color: #DDE3FF; padding: 40px 0; font-size: 14px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<img src="/_blob/fe76ee628a168563ffb8b35083a8e5b3" alt="megasoft" style="height: 36px; width: 164px; object-fit: contain">
+<span>MEGASOFT® IT GmbH &amp; Co. KG · Niederstr. 41 · 40789 Monheim am Rhein</span>
+<span style="display: flex; gap: 20px"><a href="Main-Illustriert.dc.html#kontakt" style="color: #FFFFFF">Impressum</a><a href="Main-Illustriert.dc.html#kontakt" style="color: #FFFFFF">Datenschutz</a><a href="Main-Illustriert.dc.html#kontakt" style="color: #FFFFFF">AGB</a></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const on = 'height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #0C1D6B; color: #FFFFFF; font-weight: 600; cursor: pointer';
+const off = 'height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0C1D6B; font-weight: 600; cursor: pointer';
+const cur = (this.state && this.state.kind) || 'neu';
+const list = [['neu','Neue Software'],['mehr','Mehr Nutzer'],['verl','Verlängerung'],['rat','Ich brauche Rat']];
+return {
+kinds: list.map(([id, label]) => ({ label, on: cur === id ? 'true' : 'false', style: cur === id ? on : off, pick: () => this.setState({ kind: id }) })),
+sent: !!(this.state && this.state.sent),
+send: () => this.setState({ sent: true })
+};
+}
+}
+</script>
+</body>
+</html>
