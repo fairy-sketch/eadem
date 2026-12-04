@@ -1,14 +1,16 @@
 # Flyer
 
-Eine A4-Seite mit einer Handlung, nur belegten Aussagen und fester Struktur.
+Eine A4-Seite mit einer Handlung und nur belegten Aussagen, aufgebaut wie eine Seite im CI-Dokument.
 
-- **Format** 210 × 297 mm (`flyer-w`, `flyer-h`), am Bildschirm 794 × 1123 px. Rand `space-12`.
-- **Feste Reihenfolge**, damit jeder Flyer gleich aussieht:
-  1. **Kopf** (400 px, `ms-insta-navy`): Logo weiss, Zeile `t-social-caps` in `ms-sky`, Titel `t-display`, ein Satz. Illustration oder Foto rechts, läuft ins Navy aus.
-  2. **Termin**, falls es einen gibt, direkt unter dem Kopf. Fehlt das Datum, steht «Datum folgt» gelb markiert, bis es eingetragen ist.
-  3. **Inhalt**: Punkte, Liste oder drei Schritte auf `surface-alt` (`radius-md`). Diese Abschnitte lassen sich verschieben.
-  4. **Fakt**: höchstens einer auf `ms-orange`, Schrift `ms-navy`.
-  5. **Kleingedrucktes**: Pflicht bei Aktionen und Gewinnspielen, `text-muted`, 11 px.
-  6. **Abschluss** (`ms-footer`): Firma, Adresse, vertrieb@megasoft.de, Telefon.
-- **Ausgabe nach Zweck:** Mitschicken → PDF mit klickbarem Link unter 1 MB. Website → PDF plus Download-Seite. Druck → QR-Code statt Link, 3 mm Beschnitt (`flyer-bleed`), CMYK.
+- **Format** 210 × 297 mm, am Bildschirm 794 × 1123 px. Rand `space-12`.
+- **Feste Reihenfolge:**
+  1. Logo links, Kapitelwort `t-kapitel` rechts.
+  2. Titel `t-h1`, ein Satz `t-body` mit einer Hervorhebung.
+  3. Bild in einer Karte (`radius-lg`): Foto oder Illustration auf `ms-primaer`.
+  4. Inhalt: Schritte oder Punkte auf `ms-hell`, H3 in `emphasis`.
+  5. Ein Fakt im Akzent-Verlauf `.ms-verlauf`, Schrift Weiss, Zahl gross (ab 24 px, sonst zu wenig Kontrast am hellen Ende).
+  6. Kleingedrucktes `t-fine`: Pflicht bei Aktionen und Gewinnspielen.
+  7. Primär-Band `.ms-band` mit Firma und «Termin buchen» mit Telefonnummer.
+- **Fehlt eine Angabe** (Datum), steht «Datum folgt» gelb markiert. Nichts erfinden.
+- **Ausgabe:** Mitschicken → PDF mit Link unter 1 MB. Website → PDF plus Download-Seite. Druck → QR-Code statt Link, 3 mm Beschnitt, CMYK.
 - Preise, Rabatte und Gewinnspiele gehen zur Freigabe an die Geschäftsführung.

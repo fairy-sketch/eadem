@@ -1,10 +1,10 @@
 # Button
 
-Ein Knopf löst genau eine Handlung aus: Anfragen, Anmelden, Herunterladen.
+Ein Knopf löst genau eine Handlung aus. Laut CI läuft Conversion über Vertrauen, nicht über Druck.
 
-- **Hauptknopf** `.ms-btn`: Pille (`radius-pill`), Fläche `action`, Schrift `on-action`, Beschriftung in Grossbuchstaben wie «Kontakt» auf megasoft.de. Höchstens einer pro Stück.
-- **Nebenknopf** `.ms-btn--line`: nur Linie (`line`), Schrift `ink`.
-- **Auf Fotos oder ms-navy** `.ms-btn--light`: weiss mit ms-navy.
-- Im Navy-Look (`data-theme="navy"`) dreht der Hauptknopf auf Weiss mit Navy-Schrift.
-- Beschriftung ist ein Verb plus Objekt: «Angebot anfragen», «Jetzt anmelden», «Datenblatt laden». Nie «Klicken Sie hier».
-- In E-Mails als Tabelle mit Hintergrundfarbe bauen (MJML `mj-button`), Rundung 30 px.
+- **Hauptknopf** `.ms-btn`: Fläche `action` (Primär #0C1D6B), Schrift Inter Bold 16 px in `on-action`, Rundung `radius-md`. Höchstens einer pro Stück.
+- **Nebenknopf** `.ms-btn--line`: 2 px Linie in `ink`. Gut für die Telefonnummer.
+- Auf Primär-Flächen (`data-theme="primaer"`) dreht der Hauptknopf auf Weiss mit Primär-Schrift.
+- **Telefon und Terminbuchung sind immer in Reichweite** (CI): Jedes Stück zeigt «Termin buchen» oder die Nummer +49 2173 265 06 0.
+- Beschriftung: Verb plus Objekt, Deutsch («Termin buchen», «Angebot anfragen»). Kein «Jetzt zuschlagen», kein «Klicken Sie hier».
+- In E-Mails als `mj-button` mit `border-radius:12px`.

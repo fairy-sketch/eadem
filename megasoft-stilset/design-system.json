@@ -11,27 +11,42 @@
  "sections": {},
  "groups": [
   "Logos",
-  "Illustrationen"
+  "Illustrationen",
+  "CI"
  ],
  "assetGroups": {
   "Logos": {
    "name": "Logos",
    "tile": "m",
    "order": [
-    "megasoft-logo-farbig.png",
+    "megasoft-logo.svg",
+    "megasoft-logo-weiss.svg",
+    "megasoft-logo.png",
     "megasoft-logo-weiss.png"
    ],
    "files": {
-    "megasoft-logo-farbig.png": {
-     "name": "megasoft-logo-farbig.png",
-     "blob": "46b8ebdd7c0499d72e5a335b5c13dd5a",
-     "size": 44221,
+    "megasoft-logo.svg": {
+     "name": "megasoft-logo.svg",
+     "blob": "fde6e5d7c7dbde4aeb227c82250e6fa9",
+     "size": 23417,
+     "type": "image/svg+xml"
+    },
+    "megasoft-logo-weiss.svg": {
+     "name": "megasoft-logo-weiss.svg",
+     "blob": "3d39d5a149f2f15975632babd129bee8",
+     "size": 23456,
+     "type": "image/svg+xml"
+    },
+    "megasoft-logo.png": {
+     "name": "megasoft-logo.png",
+     "blob": "a348394e7a2232a03e58bc176dafd2b4",
+     "size": 42453,
      "type": "image/png"
     },
     "megasoft-logo-weiss.png": {
      "name": "megasoft-logo-weiss.png",
-     "blob": "bf842073bfde5da9d7c8367b37c4577d",
-     "size": 32388,
+     "blob": "6904aecee239cfda223b84e76315736c",
+     "size": 29079,
      "type": "image/png"
     }
    }
@@ -53,57 +68,72 @@
    "files": {
     "beschaffen.jpg": {
      "name": "beschaffen.jpg",
-     "blob": "e9ef12dca22b1ebd672de9b03aeeeeaa",
-     "size": 45421,
+     "blob": "577dc96501dba0c7b5c726d89b379c8f",
+     "size": 59619,
      "type": "image/jpeg"
     },
     "verwalten.jpg": {
      "name": "verwalten.jpg",
-     "blob": "833a20cef954e89616d5e9f6e4a06606",
-     "size": 53427,
+     "blob": "c2fbba2b05eab9c0e814a65cb1a40d10",
+     "size": 70513,
      "type": "image/jpeg"
     },
     "absichern.jpg": {
      "name": "absichern.jpg",
-     "blob": "62ad2e7dbb31853ff44a313e7ba708f6",
-     "size": 50591,
+     "blob": "a9f3163d4b287bdee12c303a05625fa8",
+     "size": 64881,
      "type": "image/jpeg"
     },
     "workshop.jpg": {
      "name": "workshop.jpg",
-     "blob": "c9c0c8e9e6acf1b6e51b3e33d75077c9",
-     "size": 91564,
+     "blob": "ad8dea52761b85e0c56480c4ca826d39",
+     "size": 109518,
      "type": "image/jpeg"
     },
     "fragen.jpg": {
      "name": "fragen.jpg",
-     "blob": "f0762168030a55cc87309e31bf248b90",
-     "size": 56067,
+     "blob": "e6e0be10ef05c54bd1330d2c2c69d854",
+     "size": 71573,
      "type": "image/jpeg"
     },
     "kontakt.jpg": {
      "name": "kontakt.jpg",
-     "blob": "aaa8125b1fc7c923347abc2b3b2c3110",
-     "size": 40218,
+     "blob": "664ecc7ec9082b18671003bb493eeefa",
+     "size": 54836,
      "type": "image/jpeg"
     },
     "safeguard.jpg": {
      "name": "safeguard.jpg",
-     "blob": "e1ccc8c33e50b03e934dabb3d6d88514",
-     "size": 77552,
+     "blob": "b5c7556b993762ad157213a3ebe03f79",
+     "size": 95225,
      "type": "image/jpeg"
     },
     "activeroles.jpg": {
      "name": "activeroles.jpg",
-     "blob": "fed107c80c47b92cf0a2e15e06afcd8a",
-     "size": 103834,
+     "blob": "c7d9e7890569bace2b68c1a0fe45f3de",
+     "size": 124003,
      "type": "image/jpeg"
     },
     "route.jpg": {
      "name": "route.jpg",
-     "blob": "af12c28ae3a2c6dddefa141e1c0629d6",
-     "size": 28419,
+     "blob": "60f42a7cf22a91f0dc2dac2f16048da0",
+     "size": 34645,
      "type": "image/jpeg"
+    }
+   }
+  },
+  "CI": {
+   "name": "CI",
+   "tile": "s",
+   "order": [
+    "megasoft_CI_2026.pdf"
+   ],
+   "files": {
+    "megasoft_CI_2026.pdf": {
+     "name": "megasoft_CI_2026.pdf",
+     "blob": "0fb6ccbaf8cf7917eb63a80f0acffc12",
+     "size": 1201718,
+     "type": "application/pdf"
     }
    }
   }
@@ -115,8 +145,8 @@
  },
  "lastChange": {
   "by": "Ramon",
-  "at": "2026-12-04T06:53:34Z",
+  "at": "2026-12-04T07:01:36Z",
   "via": "Claude",
-  "note": "Stil-Set für megasoft angelegt: Tokens von megasoft.de, Instagram-Look, Vorlagen für Social, Folien, Flyer, Newsletter."
+  "note": "Auf das CI-Dokument megasoft 2026 umgestellt: CI-Farben, Poppins und Inter, Logos als Vektor, Illustrationen auf Primär."
  }
 }

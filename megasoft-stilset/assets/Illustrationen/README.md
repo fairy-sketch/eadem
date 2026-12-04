@@ -1,9 +1,10 @@
 # Illustrationen
 
-Flache Illustrationen im Stil der megasoft-Posts auf Instagram, auf dem Grund `ms-insta-navy` (#16243F).
+Flache Illustrationen für Social Posts, Folien, Flyer und Newsletter. Ihr Grund ist auf CI-Primär #0C1D6B gesetzt, damit sie nahtlos in Schräge, Band und Primär-Karten laufen.
 
 - Format 1184 × 880 px, `route.jpg` 1248 × 310 px als Band.
-- Farben darin: Navy-Grund, `ms-orange`, Blau, Pflaume/Pink, Creme. Menschen ohne Gesichtszüge, ruhige Flächen, keine Verläufe.
-- Weil der Grund derselbe Navy ist wie `ms-insta-navy`, laufen die Bilder auf Navy-Flächen ohne Kante aus. Auf Hell immer in eine Karte mit Grund `ms-insta-navy` und `radius-lg` setzen.
-- Zuordnung: `beschaffen` Software beschaffen · `verwalten` Lizenzen verwalten · `absichern` IT absichern · `workshop` Workshops und Webinare · `fragen` häufige Fragen · `kontakt` Kontakt · `safeguard` One Identity Safeguard · `activeroles` One Identity Active Roles · `route` Ablauf als Band.
-- Entstanden für den Website-Entwurf von Eadem (mit Grok generiert), **noch nicht von megasoft freigegeben**. Neue Bilder im gleichen Stil anfragen, nie Stockbilder.
+- **Farben nur hier:** Die bunten Töne (`illu-orange`, `illu-creme`, `illu-pflaume`, `illu-braun`) kommen nur in Illustrationen vor, nie im Layout, in Schrift oder Knöpfen.
+- **Sparsam** (CI: KI-Bilder sparsam nutzen): höchstens eine Illustration pro Stück. Wo es ein echtes Foto gibt (Menschen, Kunden, Ansprechpartner), hat das Foto Vorrang.
+- Auf Weiss immer in einer Karte mit Grund `ms-primaer` und `radius-lg`.
+- Zuordnung: `beschaffen` Software beschaffen · `verwalten` Lizenzen verwalten · `absichern` IT-Sicherheit, Health Check · `workshop` Workshops, Webinare, Termine · `fragen` häufige Fragen · `kontakt` Kontakt · `safeguard` One Identity Safeguard · `activeroles` One Identity Active Roles · `route` Ablauf als Band.
+- Mit Grok für den Website-Entwurf von Eadem erstellt. **Von megasoft noch nicht freigegeben.** Auf Instagram mit KI-Label.

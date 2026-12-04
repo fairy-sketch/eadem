@@ -1,9 +1,9 @@
 # Kennzahl
 
-Eine Zahl gross, darunter in Grossbuchstaben, was sie bedeutet.
+Eine belegte Zahl gross, darunter was sie bedeutet. Laut CI: Fakten, Quellen, keine Übertreibung.
 
-- Zahl `t-stat` in `ink`, Label `t-label` in `text-muted`, Abstand `space-1`.
-- **Nur belegte Zahlen** (Quelle megasoft.de, Stand 12/2026): über 35 Jahre, über 6.000 Kunden, TISAX®-Zertifizierung.
-- **Herstellerzahl nicht verwenden**, bis megasoft sie bestätigt: Die Website nennt «über 900», andere Stellen «2.000+».
-- Tenable-Seite sagt «fast 35 Jahre», Startseite «über 35 Jahre»: immer «über 35 Jahre».
-- Höchstens vier Kennzahlen nebeneinander. Eine darf auf `ms-orange` stehen (Schrift dann `ms-navy`).
+- Zahl `t-stat` (Poppins Bold) in `ink`, Label `t-label` in `text-muted`, darüber eine kurze Linie im Akzent-Verlauf `.ms-verlauf`.
+- Zahlen als Ziffern, Prozent mit Leerzeichen (80 %), Tausender mit Punkt (6.000).
+- **Belegt** (megasoft.de, 12/2026): über 35 Jahre, über 6.000 Kunden, TISAX®-zertifiziert.
+- **Gesperrt bis zur Bestätigung:** Herstellerzahl (über 900 oder 2.000).
+- Höchstens vier nebeneinander. Auf Folien mit Quelle `t-slide-source`.

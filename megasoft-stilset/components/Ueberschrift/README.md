@@ -1,8 +1,9 @@
 # Ueberschrift
 
-Der Kopf jedes Abschnitts: Kicker, Titel, Einleitung, immer in dieser Reihenfolge.
+Der Kopf einer Seite oder Folie: Kapitelwort, Titel, Text. Aufgebaut wie die Seiten im CI-Dokument.
 
-- **Kicker** `.ms-kicker` + `t-kicker`: höchstens vier Wörter, mit kurzem Strich in `highlight` davor. Wie die Zeile «Software. Solutions. Service.» auf megasoft.de.
-- **Titel** `t-display` (Seite, Flyer) oder `t-h2` (Abschnitt), Farbe `ink`. Eine Aussage, kein Doppelpunkt-Titel.
-- **Einleitung** `t-lead`, Farbe `text`, ein bis zwei Sätze, Sie-Form.
-- Der Entwickler liefert: Kicker, Titel und Einleitung als Text. Zeilenumbrüche setzt die Breite, nie von Hand.
+- **Kapitelwort** `t-kapitel`: ein Wort, klein geschrieben, Poppins Bold in `ink`, oben rechts. So beginnt jede Seite im CI («logos», «farben», «typo»).
+- **H1, H2** `t-h1`, `t-h2`: Poppins Bold in `ink`. Nutzen zuerst, ein Gedanke pro Titel.
+- **H3** `t-h3` und Hervorhebungen `.ms-em`: Inter Bold in `emphasis` (Sekundär #1C39A7).
+- **Text** `t-body`: Inter Regular in `text` (#1A1A1A).
+- Kein Gedankenstrich im Titel. Statt «Software – einfach beschafft» heisst es «Software. Einfach beschafft.» oder «Software: einfach beschafft».
