@@ -1,0 +1,23 @@
+/* megasoft · Stil-Set, Bausteine nach CI 2026. Liest nur Tokens aus tokens.css. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;700&display=swap");
+
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:52px;padding:0 var(--space-6);border-radius:var(--radius-md);border:0;background:var(--action);color:var(--on-action);font-family:var(--font-text);font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ms-btn:hover{background:var(--ms-sekundaer);color:var(--ms-weiss)}
+.ms-btn:focus-visible{outline:3px solid var(--ms-akzent);outline-offset:2px}
+.ms-btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.ms-btn--line:hover{background:transparent;color:var(--emphasis);box-shadow:inset 0 0 0 2px var(--emphasis)}
+
+.ms-kapitel{margin:0;color:var(--ink)}
+.ms-h{margin:0;color:var(--ink)}
+.ms-em{color:var(--emphasis);font-weight:700}
+.ms-verlauf{background:linear-gradient(90deg,var(--verlauf-start),var(--verlauf-ende))}
+
+/* CI-Motive */
+.ms-band{position:absolute;left:0;right:0;bottom:0;height:var(--band-h);background:var(--ms-primaer);color:var(--ms-weiss)}
+.ms-schraege{position:absolute;left:0;right:0;bottom:0;background:var(--ms-primaer);color:var(--ms-weiss);clip-path:polygon(0 0,100% 11%,100% 100%,0 100%)}
+
+/* Formate: in voller Grösse bauen, die Vorschau skaliert. */
+.ms-post{position:relative;width:var(--social-w);height:var(--social-h-square);overflow:hidden;background:var(--ms-weiss);box-sizing:border-box;font-family:var(--font-text)}
+.ms-slide{position:relative;width:var(--slide-w);height:var(--slide-h);overflow:hidden;background:var(--ms-weiss);box-sizing:border-box;font-family:var(--font-text)}
+.ms-flyer{position:relative;width:794px;height:1123px;overflow:hidden;background:var(--ms-weiss);color:var(--text);box-sizing:border-box;font-family:var(--font-text)}
+.ms-mail{width:var(--mail-w);background:var(--ms-weiss);color:var(--text);font-family:var(--font-mail)}
