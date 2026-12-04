@@ -1,0 +1,25 @@
+<!-- @dsCard height=288 -->
+<div class="cv">
+ <svg class="art" viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+  <!-- blocks: ink 288x288 slab, logo-blue-light 176x128, ms-orange 176x144 (gap space-4 16px), radius-lg corners
+       arrangement: one tall slab with two stacked satellites, right of x=480, flush top and bottom
+       pattern: overlapping discs — the speech-bubble circles from megasoft's Instagram illustrations; they say "people talking about software"
+       scales: disc r 36 at pitch space-16 64px, rows at space-24 96px and 200px; radius-lg 20px on blocks -->
+  <rect class="b-ink" x="480" y="0" width="288" height="288"/>
+  <rect class="b-blue" x="784" y="0" width="176" height="128"/>
+  <rect class="b-orange" x="784" y="144" width="176" height="144"/>
+  <circle class="d-alt" cx="536" cy="96" r="36"/><circle class="d-blue" cx="600" cy="96" r="36"/><circle class="d-orange" cx="664" cy="96" r="36"/><circle class="d-alt" cx="728" cy="96" r="36"/>
+  <circle class="d-orange" cx="568" cy="200" r="36"/><circle class="d-alt" cx="632" cy="200" r="36"/><circle class="d-blue" cx="696" cy="200" r="36"/>
+ </svg>
+ <div class="tx"><div class="nm">megasoft ·<br>Stil-Set</div><div class="tg">Folien, Social Posts, Flyer und Newsletter aus einer Quelle.</div></div>
+</div>
+<style>
+.cv{position:relative;width:960px;height:288px;background:var(--surface);overflow:hidden}
+.art{position:absolute;inset:0}
+.b-ink{fill:var(--ink);rx:var(--radius-lg)}.b-blue{fill:var(--logo-blue-light);rx:var(--radius-lg)}.b-orange{fill:var(--ms-orange);rx:var(--radius-lg)}
+.d-alt{fill:var(--surface-alt)}.d-blue{fill:var(--logo-blue-light)}.d-orange{fill:var(--ms-orange)}
+.tx{position:absolute;left:32px;bottom:32px;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.nm{font-family:var(--font-head);font-weight:800;font-size:72px;line-height:.95;letter-spacing:-1.5px;color:var(--ink)}
+.tg{font-family:var(--font-body);font-size:14px;color:var(--text-muted)}
+</style>
+<script></script>

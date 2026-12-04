@@ -1,0 +1,122 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T06:53:34Z"
+ },
+ "title": "megasoft · Stil-Set",
+ "namespace": "Megasoft",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Illustrationen"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "m",
+   "order": [
+    "megasoft-logo-farbig.png",
+    "megasoft-logo-weiss.png"
+   ],
+   "files": {
+    "megasoft-logo-farbig.png": {
+     "name": "megasoft-logo-farbig.png",
+     "blob": "46b8ebdd7c0499d72e5a335b5c13dd5a",
+     "size": 44221,
+     "type": "image/png"
+    },
+    "megasoft-logo-weiss.png": {
+     "name": "megasoft-logo-weiss.png",
+     "blob": "bf842073bfde5da9d7c8367b37c4577d",
+     "size": 32388,
+     "type": "image/png"
+    }
+   }
+  },
+  "Illustrationen": {
+   "name": "Illustrationen",
+   "tile": "l",
+   "order": [
+    "beschaffen.jpg",
+    "verwalten.jpg",
+    "absichern.jpg",
+    "workshop.jpg",
+    "fragen.jpg",
+    "kontakt.jpg",
+    "safeguard.jpg",
+    "activeroles.jpg",
+    "route.jpg"
+   ],
+   "files": {
+    "beschaffen.jpg": {
+     "name": "beschaffen.jpg",
+     "blob": "e9ef12dca22b1ebd672de9b03aeeeeaa",
+     "size": 45421,
+     "type": "image/jpeg"
+    },
+    "verwalten.jpg": {
+     "name": "verwalten.jpg",
+     "blob": "833a20cef954e89616d5e9f6e4a06606",
+     "size": 53427,
+     "type": "image/jpeg"
+    },
+    "absichern.jpg": {
+     "name": "absichern.jpg",
+     "blob": "62ad2e7dbb31853ff44a313e7ba708f6",
+     "size": 50591,
+     "type": "image/jpeg"
+    },
+    "workshop.jpg": {
+     "name": "workshop.jpg",
+     "blob": "c9c0c8e9e6acf1b6e51b3e33d75077c9",
+     "size": 91564,
+     "type": "image/jpeg"
+    },
+    "fragen.jpg": {
+     "name": "fragen.jpg",
+     "blob": "f0762168030a55cc87309e31bf248b90",
+     "size": 56067,
+     "type": "image/jpeg"
+    },
+    "kontakt.jpg": {
+     "name": "kontakt.jpg",
+     "blob": "aaa8125b1fc7c923347abc2b3b2c3110",
+     "size": 40218,
+     "type": "image/jpeg"
+    },
+    "safeguard.jpg": {
+     "name": "safeguard.jpg",
+     "blob": "e1ccc8c33e50b03e934dabb3d6d88514",
+     "size": 77552,
+     "type": "image/jpeg"
+    },
+    "activeroles.jpg": {
+     "name": "activeroles.jpg",
+     "blob": "fed107c80c47b92cf0a2e15e06afcd8a",
+     "size": 103834,
+     "type": "image/jpeg"
+    },
+    "route.jpg": {
+     "name": "route.jpg",
+     "blob": "af12c28ae3a2c6dddefa141e1c0629d6",
+     "size": 28419,
+     "type": "image/jpeg"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Ramon",
+  "at": "2026-12-04T06:53:34Z",
+  "via": "Claude",
+  "note": "Stil-Set für megasoft angelegt: Tokens von megasoft.de, Instagram-Look, Vorlagen für Social, Folien, Flyer, Newsletter."
+ }
+}
