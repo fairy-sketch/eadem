@@ -1,0 +1,381 @@
+{
+  "stand": "2026-12-04T16:39:41+01:00",
+  "quelle": "https://claude.ai/artifact/XgqBbgZcfGrPkgMhkSvdYX",
+  "aufgaben": {
+    "a1": {
+      "bereich": "Design",
+      "erstellt": "2026-12-02T12:21:00Z",
+      "faellig": "2026-12-04",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "arbeit",
+      "titel": "Hero-Bild für die megasoft-Startseite mit Grok generieren",
+      "wer": ""
+    },
+    "a2": {
+      "bereich": "Organisation",
+      "erstellt": "2026-12-02T12:21:01Z",
+      "faellig": "2026-12-02",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "erledigt",
+      "titel": "Website-Canvas wieder privat stellen, nur die Entwurfsseite teilen",
+      "wer": ""
+    },
+    "a3": {
+      "bereich": "Technik",
+      "erstellt": "2026-12-02T12:21:02Z",
+      "faellig": "2026-12-02",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "",
+      "status": "arbeit",
+      "titel": "fal-Schlüssel sperren und neu erstellen",
+      "wer": ""
+    },
+    "a4": {
+      "bereich": "Vertrieb",
+      "erstellt": "2026-12-02T12:21:03Z",
+      "faellig": "2026-12-05",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "arbeit",
+      "titel": "Offene Fragen an megasoft gesammelt schicken",
+      "wer": ""
+    },
+    "a5": {
+      "bereich": "Design",
+      "erstellt": "2026-12-02T12:21:04Z",
+      "faellig": "",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "arbeit",
+      "titel": "Maskottchen Lotti mit megasoft abstimmen",
+      "wer": ""
+    },
+    "a6": {
+      "bereich": "Technik",
+      "erstellt": "2026-12-02T12:21:05Z",
+      "faellig": "2026-12-05",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "",
+      "status": "arbeit",
+      "titel": "LinkedIn Community Management API beantragen (Eadem-Seite, Domain, App)",
+      "wer": ""
+    },
+    "a7": {
+      "bereich": "Technik",
+      "erstellt": "2026-12-02T12:21:06Z",
+      "faellig": "",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "arbeit",
+      "titel": "Instagram Graph API: megasoft als Testkonto eintragen",
+      "wer": ""
+    },
+    "a8": {
+      "bereich": "Produkt",
+      "erstellt": "2026-12-02T12:21:07Z",
+      "faellig": "",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "arbeit",
+      "titel": "Instagram-Look (Farben, Schriften, Illustrationen) in die megasoft-Matrix aufnehmen",
+      "wer": ""
+    },
+    "a9": {
+      "bereich": "Design",
+      "erstellt": "2026-12-02T12:21:08Z",
+      "faellig": "",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "arbeit",
+      "titel": "Unterseiten der Website auf den illustrierten Look umstellen",
+      "wer": ""
+    },
+    "a10": {
+      "bereich": "Produkt",
+      "erstellt": "2026-12-02T12:21:09Z",
+      "faellig": "",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "",
+      "status": "arbeit",
+      "titel": "Offene Punkte der Eadem-Matrix klären: Claim, Stimme, Nie-Wörter, Logo",
+      "wer": ""
+    },
+    "a11": {
+      "bereich": "Vertrieb",
+      "erstellt": "2026-12-02T12:31:01Z",
+      "faellig": "2026-12-04",
+      "geloescht": "2026-12-02T12:44:00Z",
+      "kunde": "megasoft",
+      "status": "erledigt",
+      "titel": "Präsentation für megasoft vorbereiten und einmal durchspielen",
+      "wer": ""
+    }
+  },
+  "fragen": {
+    "f1": {
+      "anWen": "Marketing",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:00Z",
+      "frage": "Welches Newsletter-Tool nutzt ihr?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f2": {
+      "anWen": "IT",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:01Z",
+      "frage": "Welches Signatur-Tool nutzt ihr, falls überhaupt?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f3": {
+      "anWen": "Marketing",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:02Z",
+      "frage": "Bekommen wir einen WordPress-Zugang für Entwürfe?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f4": {
+      "anWen": "Vertrieb",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:03Z",
+      "frage": "Wohin sollen Anfragen aus Formularen gehen: E-Mail oder CRM?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f5": {
+      "anWen": "Marketing",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:04Z",
+      "frage": "Herstellerzahl: über 900 oder mehr als 2.000?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f6": {
+      "anWen": "Marketing",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:05Z",
+      "frage": "Wann findet der Identity Security Workshop statt? (Events-Seite nennt 6.12., ein Sonntag)",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f7": {
+      "anWen": "Marketing",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:06Z",
+      "frage": "Welche Schriften und Illustrationen nutzt ihr auf Instagram, und dürfen wir sie auf der Website verwenden?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f8": {
+      "anWen": "Geschäftsführung",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:07Z",
+      "frage": "Wie heissen die Ansprechpersonen bei Marketing und Geschäftsführung?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f9": {
+      "anWen": "Marketing",
+      "antwort": "",
+      "erstellt": "2026-12-02T12:20:08Z",
+      "frage": "Gibt es ein aktives Instagram-Konto für die Demo (Testkonto im Entwicklungsmodus)?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f10": {
+      "anWen": "Philipp",
+      "antwort": "",
+      "erstellt": "2026-12-02T15:30:00Z",
+      "frage": "Bis wann entscheiden wir für Montag zwischen eigenem Aufbau und Rückfallebene (Claude hinter eigenem Frontend)?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    },
+    "f11": {
+      "anWen": "Philipp",
+      "antwort": "",
+      "erstellt": "2026-12-02T15:30:01Z",
+      "frage": "Welche Slides braucht megasoft: Unternehmenspräsentation, Angebotsvorstellung oder beides?",
+      "geloescht": "2026-12-02T14:44:00Z",
+      "kunde": "megasoft",
+      "status": "offen"
+    }
+  },
+  "kunden": {
+    "megasoft": {
+      "erstellt": "2026-12-02T12:20:00Z",
+      "link": "https://www.megasoft.de",
+      "naechster": "Präsentation am Montag, 7. Dezember, 14:00",
+      "name": "megasoft IT",
+      "stand": "Präsentation am 7.12."
+    }
+  },
+  "entscheidungen": {
+    "e1": {
+      "datum": "2026-11-30",
+      "warum": "Ein Satz reicht: Auswertungen sind nur der Grund für einen Vorschlag, nie der Inhalt einer Seite.",
+      "was": "Eadem ist ein Kreationswerkzeug, kein Analyse-Tool"
+    },
+    "e2": {
+      "datum": "2026-11-30",
+      "warum": "Andere Firmen sind ausgeblendet. Ein neuer Kunde wird danach mit derselben Struktur erarbeitet.",
+      "was": "Bis zum ersten Pitch nur megasoft"
+    },
+    "e3": {
+      "datum": "2026-11-30",
+      "warum": "Satoshi und Switzer, weisse Karten, drei Bedeutungsfarben: Blau steht an, Lime ihr seid dran, Sand Marke.",
+      "was": "Gestaltung Bento, aus sechs Entwürfen gewählt"
+    },
+    "e4": {
+      "datum": "2026-11-30",
+      "warum": "Vier feste Teile für jede Firma: Unsere Marke, Erstellen, das Stück, Freigaben und Team.",
+      "was": "Kanäle sind Module, neue Firma ist Konfiguration statt Code"
+    },
+    "e5": {
+      "datum": "2026-11-30",
+      "warum": "Nie zwei Wörter für dieselbe Sache. «Kampagnen» heissen jetzt «Anlässe».",
+      "was": "Feste Wörter: Stück, Anlass, Marke, Freigabe"
+    },
+    "e6": {
+      "datum": "2026-11-30",
+      "warum": "Alles endet als Entwurf (WordPress, Newsletter-Tool). Der Kunde klickt auf Veröffentlichen.",
+      "was": "Eadem veröffentlicht nie selbst"
+    },
+    "e7": {
+      "datum": "2026-12-02",
+      "warum": "Ausschnitte und von Hand gezeichnete Vektoren wirkten billig. Die generierten Bilder treffen die Formsprache.",
+      "was": "Website-Illustrationen im megasoft-Instagram-Stil, mit Grok generiert"
+    },
+    "e8": {
+      "datum": "2026-12-02",
+      "warum": "Der Notion-Workspace war am Blocklimit. Hier liegt alles an einem Ort, im EADEM-Stil.",
+      "was": "Team-Organisation in diesem Dashboard statt Notion"
+    },
+    "e9": {
+      "datum": "2026-12-02",
+      "warum": "Abhängigkeit, Kosten und eigener Wert. Das Modell bleibt austauschbar, Matrix, Prüfungen und Abläufe gehören Eadem. (Philipp)",
+      "was": "Eigenes Produkt statt nur Claude hinter einer Oberfläche"
+    },
+    "e10": {
+      "datum": "2026-12-02",
+      "warum": "Die Lücke zwischen Ramons Claude-Prototypen und dem, was Dennis kurzfristig nachbaut, ist bekannt und akzeptiert. (Philipp)",
+      "was": "Saubere Architektur ab dem ersten Case, auch wenn sie kurzfristig weniger kann"
+    },
+    "e11": {
+      "datum": "2026-12-02",
+      "warum": "Ist bis Montag kein repräsentatives Ergebnis absehbar, testen wir die These trotzdem, mit Claude hinter unserer eigenen Oberfläche. (Philipp)",
+      "was": "Rückfallebene für Montag: Claude AI hinter eigenem Frontend"
+    },
+    "e12": {
+      "datum": "2026-12-02",
+      "warum": "Newsletter-Template in HTML, Social Posts und digitale Flyer, Slides für Unternehmens- oder Angebotspräsentation. Anlässe, Signatur und Website sind für Montag nicht im Fokus. (Philipp)",
+      "was": "Fokus auf drei Medientypen, mit megasoft abgeglichen"
+    }
+  },
+  "meetings": {
+    "m1": {
+      "datum": "2026-12-07",
+      "erstellt": "2026-12-02T12:31:00Z",
+      "notizen": "Fokus laut Alignment vom 2.12.: Newsletter-Template (HTML), Social Posts / digitale Flyer, Slides. Rückfallebene: Claude AI hinter eigenem Frontend.",
+      "titel": "Präsentation für megasoft",
+      "zeit": "14:00"
+    },
+    "m2": {
+      "datum": "2026-12-02",
+      "erstellt": "2026-12-02T15:30:00Z",
+      "geloescht": "2026-12-02T14:42:00Z",
+      "notizen": "1. Nicht einfach Claude hinter eine eigene Oberfläche stellen: Abhängigkeit, Kosten, eigener Wert. Modell austauschbar halten.\n2. Lücke zwischen Ramons Claude-Output und dem, was Dennis kurzfristig nachbaut, ist bekannt. Dafür saubere Architektur ab dem ersten Case.\n3. Kein repräsentatives Ergebnis bis Montag absehbar → Claude AI hinter eigenem Frontend, um die These zu testen.\n4. Fokus auf drei mit megasoft verifizierte Medientypen: Newsletter-Template (HTML), Social Posts / digitale Flyer, Slides (Unternehmens- und/oder Angebotspräsentation).\n\nFolgen: Dennis baut die Architektur mit genau diesen drei Modulen. Matrix und Freigaben bleiben, weil alle drei darauf aufbauen.\nOffen: Bis wann entscheiden wir zwischen eigenem Aufbau und Rückfallebene? Welche Slides genau?",
+      "titel": "Alignment mit Philipp",
+      "zeit": ""
+    }
+  },
+  "wissen": {
+    "w1": {
+      "art": "Marke",
+      "beschreibung": "Eadems eigene Matrix mit sieben Fragen",
+      "titel": "EADEM · Unsere Marke",
+      "url": "https://claude.ai/artifact/KUsSFDUhrLUBG2JizCFRTo"
+    },
+    "w2": {
+      "art": "Marke",
+      "beschreibung": "30 Stile in 8 Familien, Referenz für die Engine",
+      "titel": "Stil-Bibliothek",
+      "url": "https://claude.ai/artifact/RTFrTDKzMDzkawHrijATo6"
+    },
+    "w3": {
+      "art": "Prototyp",
+      "beschreibung": "Der Klick-Prototyp für den Pitch",
+      "titel": "Experience megasoft",
+      "url": "https://claude.ai/artifact/76HVvVPWPVjRF2RoeLAFs3"
+    },
+    "w4": {
+      "art": "megasoft",
+      "beschreibung": "Website-Canvas mit allen Entwürfen",
+      "titel": "megasoft.de · aus der Matrix",
+      "url": "https://claude.ai/artifact/YCdAB6e6JuafJaxAZpZHzU"
+    },
+    "w5": {
+      "art": "megasoft",
+      "beschreibung": "Illustrierte Startseite zum Teilen",
+      "titel": "megasoft.de · Entwurf",
+      "url": "https://claude.ai/artifact/SZyvoLYjC2vTWAFbHRYPEh"
+    },
+    "w6": {
+      "art": "megasoft",
+      "beschreibung": "Steckbrief, Posen, Einsatz",
+      "titel": "Maskottchen Lotti",
+      "url": "https://claude.ai/artifact/7UQPutT2YuacLv8a4bWbur"
+    },
+    "w7": {
+      "art": "Technik",
+      "beschreibung": "Eadem × megasoft",
+      "titel": "Technischer Ablauf",
+      "url": "https://claude.ai/artifact/KbJ5TR9NjPdbkadh1axBaV"
+    },
+    "w8": {
+      "art": "Technik",
+      "beschreibung": "Whiteboard zur Pipeline",
+      "titel": "Pipeline-Arbeitsort",
+      "url": "https://claude.ai/artifact/RYQRhMjgSByTUtGXjQnEDN"
+    },
+    "w9": {
+      "art": "megasoft",
+      "beschreibung": "Die echte Website",
+      "titel": "megasoft.de (live)",
+      "url": "https://www.megasoft.de"
+    }
+  },
+  "termine": {
+    "t1": {
+      "datum": "2026-12-10",
+      "erstellt": "2026-12-02T12:23:00Z",
+      "titel": "megasoft: Webinar One Identity Safeguard",
+      "zeit": "13:00"
+    },
+    "t2": {
+      "datum": "2026-12-17",
+      "erstellt": "2026-12-02T12:23:01Z",
+      "titel": "megasoft: macmon-Aktion endet",
+      "zeit": ""
+    },
+    "t3": {
+      "datum": "2027-01-31",
+      "erstellt": "2026-12-02T12:23:02Z",
+      "titel": "megasoft: Gewinnspiel IT Health Check endet",
+      "zeit": ""
+    }
+  }
+}
