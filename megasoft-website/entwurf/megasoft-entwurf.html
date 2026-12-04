@@ -280,5 +280,104 @@ a{color:#1C39A7}a:hover{color:#0C1D6B}
 </footer>
 
 </div>
+<style>
+.msc{--p:#0C1D6B;--s:#1C39A7;--a:#456DFD;--bg:#F2F4FA;--t:#1A1A1A;--m:#4A4F63;font-family:'Inter',Arial,sans-serif;position:fixed;right:24px;bottom:24px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end}
+.msc *{box-sizing:border-box}
+.msc-launch{display:flex;align-items:center;gap:12px;height:60px;padding:0 22px 0 8px;border:0;border-radius:30px;background:#fff;color:var(--p);font:600 15px/1 'Inter',Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(12,29,107,.35),0 0 0 1px rgba(12,29,107,.06);transition:transform .2s,box-shadow .2s}
+.msc-launch:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(12,29,107,.45),0 0 0 1px rgba(12,29,107,.08)}
+.msc-launch:focus-visible,.msc button:focus-visible,.msc input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.msc-av{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0C1D6B,#456DFD);display:grid;place-items:center;color:#fff;font:700 20px/1 'Poppins',Arial,sans-serif}
+.msc-av i{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#3BC46B;box-shadow:0 0 0 2px #fff}
+.msc-launch small{display:block;margin-top:4px;font-weight:400;font-size:12.5px;color:var(--m)}
+.msc-panel{position:absolute;right:0;bottom:76px;width:380px;height:580px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 24px 60px -16px rgba(12,29,107,.45),0 0 0 1px rgba(12,29,107,.06);transform-origin:bottom right;transform:translateY(12px) scale(.97);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+.msc.open .msc-panel{opacity:1;transform:none;pointer-events:auto}
+.msc-head{display:flex;align-items:center;gap:12px;padding:18px 18px 16px;background:var(--p);color:#fff}
+.msc-head .msc-av{width:40px;height:40px;font-size:18px}.msc-head .msc-av i{box-shadow:0 0 0 2px var(--p)}
+.msc-head b{display:block;font:700 16px/1.2 'Poppins',Arial,sans-serif}
+.msc-head span{display:block;margin-top:3px;font-size:12.5px;color:#C9D3FF}
+.msc-x{margin-left:auto;width:36px;height:36px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.msc-x:hover{background:rgba(255,255,255,.2)}
+.msc-log{flex:1;overflow-y:auto;padding:18px 16px;background:var(--bg);display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msc-b{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;animation:mscIn .25s ease-out}
+.msc-b.bot{align-self:flex-start;background:#fff;color:var(--t);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(12,29,107,.06)}
+.msc-b.me{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:6px}
+.msc-b a{color:var(--s);font-weight:600}
+.msc-typing{display:flex;gap:4px;padding:14px}.msc-typing i{width:7px;height:7px;border-radius:50%;background:#9AA3C7;animation:mscDot 1s infinite}.msc-typing i:nth-child(2){animation-delay:.15s}.msc-typing i:nth-child(3){animation-delay:.3s}
+.msc-chips{display:flex;flex-wrap:wrap;gap:6px;animation:mscIn .25s ease-out}
+.msc-chip{min-height:36px;padding:7px 13px;border:0;border-radius:18px;background:#fff;color:var(--s);font:600 13.5px/1.2 'Inter',Arial,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px #C9D3FF;transition:background .15s,color .15s,box-shadow .15s}
+.msc-chip:hover{background:var(--s);color:#fff;box-shadow:none}
+.msc-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E3E7F3;background:#fff}
+.msc-form input{flex:1;height:44px;padding:0 14px;border:0;border-radius:14px;background:var(--bg);font:400 14.5px 'Inter',Arial,sans-serif;color:var(--t)}
+.msc-form input.err{box-shadow:inset 0 0 0 1.5px #C0392B}
+.msc-send{width:44px;height:44px;flex:none;border:0;border-radius:14px;background:var(--p);color:#fff;cursor:pointer;display:grid;place-items:center}
+.msc-send:hover{background:var(--s)}
+.msc-foot{display:flex;justify-content:space-between;gap:8px;padding:0 14px 12px;background:#fff;font-size:12px;color:var(--m)}
+.msc-foot a{color:var(--p);font-weight:600;text-decoration:none;white-space:nowrap}
+@keyframes mscIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mscDot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media (max-width:640px){.msc{right:12px;bottom:12px}.msc-launch{height:56px;padding-right:18px}.msc-launch small{display:none}.msc-panel{width:calc(100vw - 24px);height:calc(100vh - 100px);bottom:68px}}
+@media (prefers-reduced-motion:reduce){.msc-panel,.msc-b,.msc-chips,.msc-launch{transition:none;animation:none}}
+</style>
+<div class="msc" id="msc">
+ <div class="msc-panel" id="msc-panel" role="dialog" aria-label="Chat mit dem megasoft Support" aria-hidden="true">
+  <div class="msc-head"><span class="msc-av" aria-hidden="true">m<i></i></span><div><b>megasoft Support</b><span>Online · Mo. bis Do. 08:00 bis 17:00 Uhr</span></div><button class="msc-x" type="button" id="msc-x" aria-label="Chat schließen">×</button></div>
+  <div class="msc-log" id="msc-log" aria-live="polite"></div>
+  <form class="msc-form" id="msc-form" autocomplete="off"><input id="msc-in" aria-label="Ihre Nachricht" placeholder="Ihre Nachricht …"><button class="msc-send" type="submit" aria-label="Senden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="msc-foot"><span>Lieber persönlich? <a href="tel:+492173265060">+49 2173 265 06 0</a></span><span>Entwurf, simuliert</span></div>
+ </div>
+ <button class="msc-launch" type="button" id="msc-btn" aria-expanded="false" aria-controls="msc-panel"><span class="msc-av" aria-hidden="true">m<i></i></span><span style="text-align:left">Fragen? Wir sind da.<small>Antwort meist in wenigen Minuten</small></span></button>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('msc'),btn=document.getElementById('msc-btn'),panel=document.getElementById('msc-panel'),log=document.getElementById('msc-log'),form=document.getElementById('msc-form'),inp=document.getElementById('msc-in');
+  var started=false,waitMail=false,busy=false;
+  var MAIN=[['Software beschaffen','beschaffen'],['Lizenzen prüfen lassen','lizenzen'],['IT-Sicherheit','sicherheit'],['Termin buchen','termin']];
+  var R={
+    start:['Guten Tag! Schön, dass Sie da sind.','Wobei dürfen wir Sie unterstützen?',MAIN],
+    beschaffen:['Gern. Sagen Sie uns, welche Software Sie brauchen und für wie viele Arbeitsplätze. Wir holen das Angebot beim Hersteller ein, auch für Software, die in keiner Preisliste steht.',[['Angebot anfragen','anfrage'],['Termin buchen','termin']]],
+    lizenzen:['Wir prüfen, welche Lizenzen Sie bezahlen und welche Sie wirklich nutzen. Was zu viel ist, sehen Sie danach schwarz auf weiß.',[['Lizenz-Check anfragen','anfrage'],['Termin buchen','termin']]],
+    sicherheit:['Für den Einstieg empfehlen wir den IT Health Check: Wir testen Ihre Systeme wie ein Angreifer und Sie erhalten Maßnahmen nach Dringlichkeit. Bis 31.01.2027 verlosen wir 1.000 € Zuschuss.',[['Health Check anfragen','anfrage'],['Termin buchen','termin']]],
+    termin:['Gern. Wann passt Ihnen ein kurzes Gespräch? Wir rufen Sie an.',[['Mo. 10:00 Uhr','slot'],['Di. 14:00 Uhr','slot'],['Do. 09:30 Uhr','slot']]],
+    anfrage:['Prima. Unter welcher E-Mail-Adresse oder Telefonnummer erreichen wir Sie? Wir melden uns persönlich.'],
+    mailok:['Danke! Wir melden uns bei Ihnen.','(Entwurf: Es wird nichts gesendet.)',[['Noch eine Frage','start2']]],
+    start2:['Gern, worum geht es?',MAIN],
+    fallback:['Danke für Ihre Nachricht. Am schnellsten hilft Ihnen unser Team am Telefon: <a href="tel:+492173265060">+49 2173 265 06 0</a>. Oder wählen Sie ein Thema:',MAIN]
+  };
+  function bubble(html,who){var d=document.createElement('div');d.className='msc-b '+who;if(who==='me'){d.textContent=html}else{d.innerHTML=html}log.appendChild(d);log.scrollTop=log.scrollHeight;}
+  function chips(list){var w=document.createElement('div');w.className='msc-chips';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='msc-chip';b.textContent=c[0];b.dataset.k=c[1];w.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight;}
+  function clearChips(){log.querySelectorAll('.msc-chips').forEach(function(c){c.remove()})}
+  function say(key,extra){
+    busy=true;var parts=R[key].slice(),i=0;
+    if(extra)parts.unshift(extra);
+    (function next(){
+      if(i>=parts.length){busy=false;return}
+      var p=parts[i++];
+      if(Array.isArray(p)){chips(p);next();return}
+      var t=document.createElement('div');t.className='msc-b bot msc-typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;
+      setTimeout(function(){t.remove();bubble(p,'bot');setTimeout(next,250)},Math.min(1400,500+p.length*8));
+    })();
+  }
+  function setOpen(o){root.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));panel.setAttribute('aria-hidden',String(!o));
+    if(o){if(!started){started=true;say('start')}setTimeout(function(){inp.focus()},220)}else{btn.focus()}}
+  btn.addEventListener('click',function(){setOpen(!root.classList.contains('open'))});
+  document.getElementById('msc-x').addEventListener('click',function(){setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))setOpen(false)});
+  log.addEventListener('click',function(e){var c=e.target.closest('.msc-chip');if(!c||busy)return;clearChips();bubble(c.textContent,'me');
+    var k=c.dataset.k;
+    if(k==='slot'){waitMail=true;say('anfrage','Vorgemerkt: '+c.textContent+'.')}
+    else{if(k==='anfrage')waitMail=true;say(k)}});
+  form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();
+    if(!v){inp.classList.add('err');inp.placeholder='Bitte schreiben Sie kurz, worum es geht.';inp.focus();return}
+    if(busy)return;inp.classList.remove('err');inp.placeholder='Ihre Nachricht …';inp.value='';clearChips();bubble(v,'me');
+    var l=v.toLowerCase();
+    if(waitMail){if(/\S+@\S+\.\S+/.test(v)||v.replace(/[^0-9]/g,'').length>=6){waitMail=false;say('mailok')}else{say('anfrage','Das sieht noch nicht nach einer E-Mail-Adresse oder Telefonnummer aus.')}return}
+    if(/lizenz|audit|nutz/.test(l))say('lizenzen');
+    else if(/sicher|hack|phish|angriff|health/.test(l))say('sicherheit');
+    else if(/termin|anruf|rückruf|gespräch|call/.test(l))say('termin');
+    else if(/kauf|beschaff|angebot|preis|software|microsoft|adobe/.test(l))say('beschaffen');
+    else say('fallback');});
+  inp.addEventListener('input',function(){inp.classList.remove('err')});
+})();
+</script>
 </body>
 </html>
