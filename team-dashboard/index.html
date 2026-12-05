@@ -173,7 +173,7 @@ const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.get
 const today = () => iso(new Date());
 const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
 const fmt = d => d ? new Date(d + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'short' }) : '';
-const COLS = ['aufgaben','kunden','fragen','entscheidungen','meetings','wissen','termine','arbeit','notizen'];
+const COLS = ['aufgaben','kunden','fragen','entscheidungen','meetings','wissen','termine','arbeit','notizen','specs'];
 const S = { route: 'start', filter: 'offen', open: null, err: '', loaded: false, stale: false, readOnly: false, me: null, uid: null, names: {}, cal: { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() } };
 COLS.forEach(c => S[c] = []);
 S.trash = {};
@@ -190,10 +190,11 @@ const IC = {
   team: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.5 3-6 7-6s7 2.5 7 6M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-2-5-4.5-5.7',
   entscheidungen: 'M5 12l5 5 9-10',
   wissen: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
+  specs: 'M7 3h7l5 5v13H7zM14 3v5h5M10 12h6M10 16h6',
   papierkorb: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'
 };
 const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
-const NAV = [['start','Start'],['aktuell','Aktuell'],'Arbeit',['team','Woran wir arbeiten'],['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['entscheidungen','Entscheidungen'],['wissen','Wissen'],['papierkorb','Papierkorb']];
+const NAV = [['start','Start'],['aktuell','Aktuell'],'Arbeit',['team','Woran wir arbeiten'],['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['entscheidungen','Entscheidungen'],['specs','Specs'],['wissen','Wissen'],['papierkorb','Papierkorb']];
 
 let flashT = 0;
 function flash(msg){ const t = $('#flash'); t.textContent = msg; t.classList.add('show'); clearTimeout(flashT); flashT = setTimeout(() => t.classList.remove('show'), 2600); }
@@ -421,6 +422,27 @@ V.entscheidungen = () => {
 <div class="rows">${es.map(e => `<div class="r c3"><span class="pl quiet">${esc(fmt(e.datum))}</span><span class="t"><b>${esc(e.was)}</b><span>${esc(e.warum || '')}</span></span><button class="bo sm" data-del="entscheidungen:${esc(e.id)}">Löschen</button></div>`).join('') || '<p class="empty">Noch nichts festgehalten.</p>'}</div>`;
 };
 
+V.specs = () => {
+  const sp = S.specs.slice().sort((a, b) => (b.datum || '').localeCompare(a.datum || '') || (b.erstellt || '').localeCompare(a.erstellt || ''));
+  const card = x => {
+    const open = S.open === 's:' + x.id, edit = S.open === 'se:' + x.id, offen = Array.isArray(x.offen) ? x.offen : [], rest = offen.filter(o => !o.erledigt).length;
+    return `<section class="card2" id="s-${esc(x.id)}"><div class="hd"><div style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;flex-wrap:wrap;gap:6px">${x.version ? `<span class="pl anl">${esc(x.version)}</span>` : ''}<span class="pl quiet">${esc(fmt(x.datum))}${x.von ? ' · von ' + esc(x.von) : ''}${x.fuer ? ' · für ' + esc(x.fuer) : ''}</span>${rest ? `<span class="pl need">${rest} offen</span>` : ''}</span><h2>${esc(x.titel)}</h2>${x.untertitel ? `<p class="sub" style="margin:0">${esc(x.untertitel)}</p>` : ''}</div>
+<span class="acts">${/^https:\/\//.test(x.link || '') ? `<a class="bo sm" href="${esc(x.link)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}<button class="bb sm" data-open="s:${esc(x.id)}">${open ? 'Zuklappen' : 'Ganze Spec'}</button></span></div>
+${(x.kurz || []).length ? `<div style="display:flex;flex-direction:column;gap:6px">${x.kurz.map(k => `<div class="wrow"><span class="t"><b>${esc(k.titel || '')}</b><span>${esc(k.text || '')}</span></span></div>`).join('')}</div>` : ''}
+${open ? `<div style="display:flex;flex-direction:column;gap:14px;margin-top:6px">${(x.abschnitte || []).map((a, i) => `<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--row)"><span style="font:700 15px var(--head);color:var(--soft)">${String(i + 1).padStart(2, '0')}</span><div style="display:flex;flex-direction:column;gap:6px"><b style="font:700 17px/1.3 var(--head);letter-spacing:-.02em">${esc(a.titel)}</b><p style="margin:0;white-space:pre-line;color:#3b3a36;line-height:1.55">${esc(a.text || '')}</p></div></div>`).join('')}</div>` : ''}
+${offen.length ? `<div style="display:flex;flex-direction:column;gap:6px"><div class="th"><span>Offene Entscheidungen</span><span class="lbl">${offen.length - rest} von ${offen.length} entschieden</span></div>${offen.map((o, i) => `<div class="wrow"${o.erledigt ? ' style="opacity:.6"' : ''}><span class="t"><b${o.erledigt ? ' style="text-decoration:line-through"' : ''}>${esc(o.text)}</b>${o.antwort ? `<span>Entschieden: ${esc(o.antwort)}</span>` : o.wer ? `<span>${esc(o.wer)}</span>` : ''}</span><button class="bo sm" data-sdone="${esc(x.id)}:${i}">${o.erledigt ? 'Wieder offen' : 'Entschieden'}</button></div>`).join('')}</div>` : ''}
+<div class="acts" style="justify-content:flex-end"><button class="bo sm" data-open="se:${esc(x.id)}">${edit ? 'Schliessen' : 'Notiz oder Entscheidung ergänzen'}</button><button class="bo sm" data-del="specs:${esc(x.id)}">Löschen</button></div>
+${edit ? `<form class="form" data-spec-add="${esc(x.id)}"><label class="w4">Neue offene Entscheidung<input class="in" name="offen" placeholder="Was muss noch entschieden werden?"></label><label class="w4">Notiz zur Spec<textarea class="in" name="notiz" style="min-height:90px" placeholder="Was hat sich geändert oder ist dazugekommen?">${esc(x.notiz || '')}</textarea></label><span class="w4"><button class="bb sm" type="submit">Speichern</button></span></form>` : x.notiz ? `<p style="margin:0;white-space:pre-line;font-size:14px;color:var(--soft)">${esc(x.notiz)}</p>` : ''}
+</section>`;
+  };
+  return hd('Specs', 'Was gebaut wird und wie: die Spezifikationen für die Entwicklung, mit ihren offenen Entscheidungen. Nichts davon wird überschrieben, neue Fassungen kommen dazu.') + (sp.map(card).join('') || '<p class="empty">Noch keine Spec.</p>') + `
+<section class="card2"><div class="th"><span>Neue Spec festhalten</span></div><form class="form" data-new-spec="1">
+<label class="w2">Titel<input class="in" name="titel" placeholder="z. B. Spec für Dennis: Newsletter-Versand"></label><label>Version<input class="in" name="version" placeholder="z. B. 0.6"></label><label>Für<input class="in" name="fuer" placeholder="z. B. Dennis"></label>
+<label class="w4">Kurzfassung<textarea class="in" name="kurz" style="min-height:110px" placeholder="Ein Punkt pro Zeile"></textarea></label>
+<label class="w4">Link zum Dokument<input class="in" name="link" placeholder="https://…"></label>
+<span class="w4"><button class="bb" type="submit">Spec festhalten</button></span></form></section>`;
+};
+
 V.wissen = () => hd('Wissen', 'Alles, was ihr immer wieder braucht: Marke, Konzept, Prototypen. Links öffnen sich in einem neuen Tab.') + `
 <div class="links">${S.wissen.slice().sort((a, b) => (a.art || '').localeCompare(b.art || '') || (a.titel || '').localeCompare(b.titel || '')).map(w => /^https:\/\//.test(w.url || '') ? `<a class="chtile" style="background:#fff;box-shadow:var(--sh)" href="${esc(w.url)}" target="_blank" rel="noopener"><span class="ic" style="background:var(--fill)">${svg('wissen', 17)}</span><span style="display:flex;flex-direction:column;gap:2px"><span>${esc(w.art || '')}</span><b>${esc(w.titel)} ↗</b><span>${esc(w.beschreibung || '')}</span></span></a>` : '').join('') || '<p class="empty">Noch keine Links.</p>'}</div>
 <section class="card2"><div class="th"><span>Link hinzufügen</span></div><form class="form" data-new-link="1">
@@ -428,7 +450,7 @@ V.wissen = () => hd('Wissen', 'Alles, was ihr immer wieder braucht: Marke, Konze
 <span class="w4"><button class="bb" type="submit">Link speichern</button></span></form></section>`;
 
 V.papierkorb = () => {
-  const NAMES = { aufgaben: 'Aufgabe', kunden: 'Kunde', fragen: 'Frage', entscheidungen: 'Entscheidung', meetings: 'Meeting', wissen: 'Link', termine: 'Termin', arbeit: 'Arbeit', notizen: 'Notiz' };
+  const NAMES = { aufgaben: 'Aufgabe', kunden: 'Kunde', fragen: 'Frage', entscheidungen: 'Entscheidung', meetings: 'Meeting', wissen: 'Link', termine: 'Termin', arbeit: 'Arbeit', notizen: 'Notiz', specs: 'Spec' };
   const items = Object.keys(S.trash).flatMap(c => (S.trash[c] || []).map(x => ({ c, x }))).sort((a, b) => (b.x.geloescht || '').localeCompare(a.x.geloescht || ''));
   return hd('Papierkorb', 'Hier wird nichts endgültig gelöscht. Alles, was jemand löscht, landet hier und lässt sich mit einem Klick zurückholen.') + `
 <div class="rows">${items.map(({ c, x }) => `<div class="r c3"><span class="pl quiet">${NAMES[c] || c}</span><span class="t"><b>${esc(x.titel || x.frage || x.was || x.name || 'Eintrag')}</b><span>gelöscht ${esc(ago(x.geloescht))}</span></span><button class="bo sm" data-restore="${esc(c)}:${esc(x.id)}">Wiederherstellen</button></div>`).join('') || '<p class="empty">Der Papierkorb ist leer.</p>'}</div>`;
@@ -462,6 +484,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.day) { S.cal.sel = b.dataset.day; const d = new Date(b.dataset.day + 'T12:00'); if (d.getMonth() !== S.cal.m) { S.cal.y = d.getFullYear(); S.cal.m = d.getMonth(); } render(); return; }
   if (b.dataset.wdone) { const it = myItems(), i = +b.dataset.wdone, done = ((S.arbeit.find(a => a.id === S.uid) || {}).fertig || []).slice(); if (!it[i]) return; done.unshift({ ...it[i], fertig: new Date().toISOString() }); it.splice(i, 1); S.open = null; await saveWork(it, 'Als fertig markiert. Es bleibt im Verlauf.', done); return; }
   if (b.dataset.restore) { const [c, id] = b.dataset.restore.split(':'); await write(c, id, { geloescht: '' }, 'Wiederhergestellt.'); return; }
+  if (b.dataset.sdone) { const k = b.dataset.sdone, j = k.lastIndexOf(':'), id = k.slice(0, j), i = +k.slice(j + 1), x = S.specs.find(y => y.id === id); if (!x || !Array.isArray(x.offen) || !x.offen[i]) return; const offen = x.offen.map((o, n) => n === i ? { ...o, erledigt: !o.erledigt, am: new Date().toISOString() } : o); await write('specs', id, { offen }, offen[i].erledigt ? 'Als entschieden markiert.' : 'Wieder offen.'); render(); return; }
   if (b.dataset.reopen) { await write('fragen', b.dataset.reopen, { status: 'offen' }, 'Frage ist wieder offen.'); S.open = null; render(); return; }
   if (b.dataset.del) { const [c, id] = b.dataset.del.split(':'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'In den Papierkorb?'; return; } S.open = null; await remove(c, id); render(); }
 });
@@ -488,6 +511,8 @@ document.addEventListener('submit', async e => {
     const it = myItems(), i = +f.dataset.wsave; if (!it[i]) return; it[i] = { ...it[i], link: l, notiz: d.notiz.trim(), at: now }; if (await saveWork(it, 'Neuer Stand gespeichert.')) { S.open = null; render(); } return; }
   if (f.dataset.newNotiz) { if (!need(d.titel, 'titel')) return; if (!need(d.text, 'text')) return; if (await write('notizen', null, { titel: d.titel.trim(), text: d.text.trim(), datum: today(), von: ['Ich','Jemand'].includes(S.names[S.me]) ? '' : (S.names[S.me] || ''), vonId: S.me || '', erstellt: now }, 'Notiz festgehalten. Alle sehen sie jetzt auf der Startseite.')) f.reset(); return; }
   if (f.dataset.saveNotiz) { if (!need(d.titel, 'titel')) return; await write('notizen', f.dataset.saveNotiz, { titel: d.titel.trim(), text: d.text, geaendert: now }, 'Notiz gespeichert.'); S.open = null; render(); return; }
+  if (f.dataset.newSpec) { if (!need(d.titel, 'titel')) return; const l = (d.link || '').trim(); if (l && !/^https:\/\//.test(l)) { need('', 'link'); flash('Der Link muss mit https:// beginnen.'); return; } const kurz = (d.kurz || '').split('\n').map(t => t.trim()).filter(Boolean).map(t => ({ titel: t, text: '' })); if (await write('specs', null, { titel: d.titel.trim(), version: (d.version || '').trim(), fuer: (d.fuer || '').trim(), von: ['Ich','Jemand'].includes(S.names[S.me]) ? '' : (S.names[S.me] || ''), datum: today(), link: l, kurz, abschnitte: [], offen: [], erstellt: now }, 'Spec festgehalten.')) f.reset(); return; }
+  if (f.dataset.specAdd) { const x = S.specs.find(y => y.id === f.dataset.specAdd); if (!x) return; const o = (d.offen || '').trim(), offen = (Array.isArray(x.offen) ? x.offen : []).slice(); if (o) offen.push({ text: o, erledigt: false }); if (!o && (d.notiz || '') === (x.notiz || '')) { need('', 'offen'); flash('Schreib eine Entscheidung oder ändere die Notiz.'); return; } await write('specs', x.id, { offen, notiz: d.notiz || '', geaendert: now }, 'Gespeichert.'); S.open = 's:' + x.id; render(); return; }
   if (f.dataset.newLink) { if (!need(d.titel, 'titel')) return; if (!/^https:\/\//.test(d.url.trim())) { need('', 'url'); flash('Die Adresse muss mit https:// beginnen.'); return; } if (await write('wissen', null, { titel: d.titel.trim(), url: d.url.trim(), art: d.art.trim(), beschreibung: '' }, 'Link gespeichert.')) f.reset(); }
 });
 
