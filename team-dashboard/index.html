@@ -169,7 +169,7 @@ textarea.in{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
 .lg-h{display:flex;flex-direction:column;gap:2px}.lg-h b{font:700 17px/1.2 var(--head);letter-spacing:-.02em}.lg-h span{font-size:13px;color:var(--soft)}
 .lg-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lg-it{display:flex;flex-direction:column;gap:8px}
-.lg-pv{height:140px;border-radius:16px;display:grid;place-items:center;padding:22px;box-shadow:inset 0 0 0 1px rgba(20,20,19,.06)}.lg-pv img{max-width:100%;max-height:96px}
+.lg-pv{height:140px;border-radius:16px;display:grid;place-items:center;padding:22px;box-shadow:inset 0 0 0 1px rgba(20,20,19,.06)}.lg-pv img{max-width:100%;max-height:96px}.lg-pv img[src*=quadrat]{box-shadow:0 0 0 1px #E4E2DD}
 .lg-l{font-size:13px;font-weight:600}
 .lg-s{display:flex;flex-wrap:wrap;gap:6px}
 .lg-b{height:32px;padding:0 12px;border:0;border-radius:10px;background:var(--fill);font:500 13px var(--sans);color:var(--ink);cursor:pointer;transition:background-color .2s}.lg-b:hover{background:var(--fill2)}
@@ -805,9 +805,9 @@ const LOGOS = [
   { name: 'Wortmarke', note: 'Für Dokumente, Folien, Website. Positiv auf Hell, negativ auf Dunkel.', items: [
     { k: 'wortmarke-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-wortmarke-positiv.svg', sizes: [['SVG', 'svg'], ['2000 px', '2000.png'], ['1000 px', '1000.png'], ['400 px', '400.png']] },
     { k: 'wortmarke-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-wortmarke-negativ.svg', sizes: [['SVG', 'svg'], ['2000 px', '2000.png'], ['1000 px', '1000.png'], ['400 px', '400.png']] } ] },
-  { name: 'Profilbild', note: 'Quadratisch, die Plattform schneidet es rund zu. LinkedIn, Instagram, X, Teams, Slack.', items: [
-    { k: 'profilbild-dunkel', label: 'Dunkel', bg: '#E6E4DE', img: 'logos/eadem-profilbild-dunkel-400.png', round: 1, sizes: [['1080 px', '1080.png'], ['800 px', '800.png'], ['400 px', '400.png']] },
-    { k: 'profilbild-hell', label: 'Hell', bg: '#E6E4DE', img: 'logos/eadem-profilbild-hell-400.png', round: 1, sizes: [['1080 px', '1080.png'], ['800 px', '800.png'], ['400 px', '400.png']] } ] },
+  { name: 'Bildmarke · quadratisch', note: 'Ohne Rundung, in grossen Formaten. Für Profilbilder, Präsentationen und Druck.', items: [
+    { k: 'bildmarke-quadrat-dunkel', label: 'Dunkel', bg: '#F3F2ED', img: 'logos/eadem-bildmarke-quadrat-dunkel.svg', sizes: [['SVG', 'svg'], ['4096 px', '4096.png'], ['2048 px', '2048.png'], ['1080 px', '1080.png'], ['800 px', '800.png'], ['400 px', '400.png']] },
+    { k: 'bildmarke-quadrat-hell', label: 'Hell', bg: '#F3F2ED', img: 'logos/eadem-bildmarke-quadrat-hell.svg', sizes: [['SVG', 'svg'], ['4096 px', '4096.png'], ['2048 px', '2048.png'], ['1080 px', '1080.png'], ['800 px', '800.png'], ['400 px', '400.png']] } ] },
   { name: 'Bildmarke · App-Icon', note: 'Mit runden Ecken. Für Favicon, App und Lesezeichen.', items: [
     { k: 'bildmarke-dunkel', label: 'Dunkel', bg: '#F3F2ED', img: 'logos/eadem-bildmarke-dunkel.svg', sizes: [['SVG', 'svg'], ['1024', '1024.png'], ['512', '512.png'], ['256', '256.png'], ['180', '180.png'], ['128', '128.png'], ['64', '64.png'], ['32', '32.png']] },
     { k: 'bildmarke-hell', label: 'Hell', bg: '#F3F2ED', img: 'logos/eadem-bildmarke-hell.svg', sizes: [['SVG', 'svg'], ['1024', '1024.png'], ['512', '512.png'], ['256', '256.png'], ['180', '180.png'], ['128', '128.png'], ['64', '64.png'], ['32', '32.png']] } ] }
@@ -816,7 +816,7 @@ const logoFile = (k, s) => 'logos/eadem-' + k + (s === 'svg' ? '.svg' : '-' + s)
 V.ci = () => {
   setTimeout(ciPaint, 0);
   const grp = g => `<div class="lg-g"><div class="lg-h"><b>${g.name}</b><span>${g.note}</span></div><div class="lg-row">${g.items.map(it => `<div class="lg-it"><div class="lg-pv" style="background:${it.bg}"><img src="${it.img}" alt="eadem ${g.name} ${it.label}"${it.round ? ' style="border-radius:50%"' : ''}></div><span class="lg-l">${it.label}</span><div class="lg-s">${it.sizes.map(z => `<button type="button" class="lg-b" data-dl="${logoFile(it.k, z[1])}">${z[0]}</button>`).join('')}</div></div>`).join('')}</div></div>`;
-  return `<section class="card2 lg" id="logos"><div class="hd"><div><h2>Logos herunterladen</h2><p class="sub" style="margin:4px 0 0">Wortmarke, Profilbild und App-Icon in allen Grössen. Schutzzone und Mindestgrösse stehen im Handbuch unten.</p></div><button type="button" class="bb" data-dl="logozip">Alle als ZIP</button></div>${LOGOS.map(grp).join('')}</section><div class="civ" id="civ"></div>`;
+  return `<section class="card2 lg" id="logos"><div class="hd"><div><h2>Logos herunterladen</h2><p class="sub" style="margin:4px 0 0">Wortmarke, Bildmarke und App-Icon in allen Grössen. Schutzzone und Mindestgrösse stehen im Handbuch unten.</p></div><button type="button" class="bb" data-dl="logozip">Alle als ZIP</button></div>${LOGOS.map(grp).join('')}</section><div class="civ" id="civ"></div>`;
 };
 const CRC32T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC32T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
