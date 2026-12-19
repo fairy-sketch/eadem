@@ -820,20 +820,20 @@ function ciPaint(){
 }
 const LOGOS = [
   { name: 'Logo mit Schrift', note: 'Bildmarke Orbit und Wortmarke als Einheit. Abstand 0,17 × Schriftgrösse, wie im Handbuch.', items: [
-    { k: 'lockup-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-lockup-positiv.svg', sizes: [['SVG', 'svg'], ['3000 px', '3000.png'], ['1500 px', '1500.png'], ['600 px', '600.png']] },
-    { k: 'lockup-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-lockup-negativ.svg', sizes: [['SVG', 'svg'], ['3000 px', '3000.png'], ['1500 px', '1500.png'], ['600 px', '600.png']] } ] },
+    { k: 'lockup-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-lockup-positiv.svg', sizes: [['SVG', 'svg'], ['PNG 3000 px', '3000.png'], ['PNG 1500 px', '1500.png'], ['PNG 600 px', '600.png']] },
+    { k: 'lockup-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-lockup-negativ.svg', sizes: [['SVG', 'svg'], ['PNG 3000 px', '3000.png'], ['PNG 1500 px', '1500.png'], ['PNG 600 px', '600.png']] } ] },
   { name: 'Wortmarke', note: 'Für Dokumente, Folien, Website. Positiv auf Hell, negativ auf Dunkel.', items: [
-    { k: 'wortmarke-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-wortmarke-positiv.svg', sizes: [['SVG', 'svg'], ['2000 px', '2000.png'], ['1000 px', '1000.png'], ['400 px', '400.png']] },
-    { k: 'wortmarke-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-wortmarke-negativ.svg', sizes: [['SVG', 'svg'], ['2000 px', '2000.png'], ['1000 px', '1000.png'], ['400 px', '400.png']] } ] },
+    { k: 'wortmarke-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-wortmarke-positiv.svg', sizes: [['SVG', 'svg'], ['PNG 2000 px', '2000.png'], ['PNG 1000 px', '1000.png'], ['PNG 400 px', '400.png']] },
+    { k: 'wortmarke-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-wortmarke-negativ.svg', sizes: [['SVG', 'svg'], ['PNG 2000 px', '2000.png'], ['PNG 1000 px', '1000.png'], ['PNG 400 px', '400.png']] } ] },
   { name: 'Bildmarke Orbit', note: 'Freigestellt, ohne Hintergrund. Für Lockups, Folien und Druck. Immer einfarbig schwarz oder weiss.', items: [
-    { k: 'orbit-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-orbit-positiv.svg', sizes: [['SVG', 'svg'], ['2048 px', '2048.png'], ['1024 px', '1024.png'], ['512 px', '512.png']] },
-    { k: 'orbit-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-orbit-negativ.svg', sizes: [['SVG', 'svg'], ['2048 px', '2048.png'], ['1024 px', '1024.png'], ['512 px', '512.png']] } ] },
+    { k: 'orbit-positiv', label: 'Positiv', bg: '#F3F2ED', img: 'logos/eadem-orbit-positiv.svg', sizes: [['SVG', 'svg'], ['PNG 2048 px', '2048.png'], ['PNG 1024 px', '1024.png'], ['PNG 512 px', '512.png']] },
+    { k: 'orbit-negativ', label: 'Negativ', bg: '#1B1B19', img: 'logos/eadem-orbit-negativ.svg', sizes: [['SVG', 'svg'], ['PNG 2048 px', '2048.png'], ['PNG 1024 px', '1024.png'], ['PNG 512 px', '512.png']] } ] },
   { name: 'Bildmarke · quadratisch', note: 'Ohne Rundung, in grossen Formaten. Für Profilbilder: Das Zeichen nimmt 52 % ein und bleibt im runden Zuschnitt ganz.', items: [
-    { k: 'orbit-quadrat-dunkel', label: 'Karbon', bg: '#E6E4DE', img: 'logos/eadem-orbit-quadrat-dunkel.svg', sizes: [['SVG', 'svg'], ['4096 px', '4096.png'], ['2048 px', '2048.png'], ['1080 px', '1080.png'], ['800 px', '800.png'], ['400 px', '400.png']] },
-    { k: 'orbit-quadrat-hell', label: 'Papier', bg: '#E6E4DE', img: 'logos/eadem-orbit-quadrat-hell.svg', sizes: [['SVG', 'svg'], ['4096 px', '4096.png'], ['2048 px', '2048.png'], ['1080 px', '1080.png'], ['800 px', '800.png'], ['400 px', '400.png']] } ] },
+    { k: 'orbit-quadrat-dunkel', label: 'Karbon', bg: '#E6E4DE', img: 'logos/eadem-orbit-quadrat-dunkel.svg', sizes: [['SVG', 'svg'], ['PNG 4096 px', '4096.png'], ['PNG 2048 px', '2048.png'], ['PNG 1080 px', '1080.png'], ['PNG 800 px', '800.png'], ['PNG 400 px', '400.png']] },
+    { k: 'orbit-quadrat-hell', label: 'Papier', bg: '#E6E4DE', img: 'logos/eadem-orbit-quadrat-hell.svg', sizes: [['SVG', 'svg'], ['PNG 4096 px', '4096.png'], ['PNG 2048 px', '2048.png'], ['PNG 1080 px', '1080.png'], ['PNG 800 px', '800.png'], ['PNG 400 px', '400.png']] } ] },
   { name: 'App-Icon und Favicon', note: 'Mit runden Ecken. Bis 64 px mit 24 Punkten, darunter die Mikro-Variante mit 8 Punkten.', items: [
-    { k: 'orbit-appicon-dunkel', label: 'Karbon', bg: '#F3F2ED', img: 'logos/eadem-orbit-appicon-dunkel.svg', sizes: [['SVG', 'svg'], ['1024', '1024.png'], ['512', '512.png'], ['256', '256.png'], ['180', '180.png'], ['128', '128.png'], ['64', '64.png'], ['Mikro SVG', 'mikro-svg'], ['32', 'mikro-32.png'], ['16', 'mikro-16.png']] },
-    { k: 'orbit-appicon-hell', label: 'Papier', bg: '#F3F2ED', img: 'logos/eadem-orbit-appicon-hell.svg', sizes: [['SVG', 'svg'], ['1024', '1024.png'], ['512', '512.png'], ['256', '256.png'], ['180', '180.png'], ['128', '128.png'], ['64', '64.png'], ['Mikro SVG', 'mikro-svg'], ['32', 'mikro-32.png'], ['16', 'mikro-16.png']] } ] }
+    { k: 'orbit-appicon-dunkel', label: 'Karbon', bg: '#F3F2ED', img: 'logos/eadem-orbit-appicon-dunkel.svg', sizes: [['SVG', 'svg'], ['PNG 1024 px', '1024.png'], ['PNG 512 px', '512.png'], ['PNG 256 px', '256.png'], ['PNG 180 px', '180.png'], ['PNG 128 px', '128.png'], ['PNG 64 px', '64.png'], ['SVG Mikro', 'mikro-svg'], ['PNG 32 px', 'mikro-32.png'], ['PNG 16 px', 'mikro-16.png']] },
+    { k: 'orbit-appicon-hell', label: 'Papier', bg: '#F3F2ED', img: 'logos/eadem-orbit-appicon-hell.svg', sizes: [['SVG', 'svg'], ['PNG 1024 px', '1024.png'], ['PNG 512 px', '512.png'], ['PNG 256 px', '256.png'], ['PNG 180 px', '180.png'], ['PNG 128 px', '128.png'], ['PNG 64 px', '64.png'], ['SVG Mikro', 'mikro-svg'], ['PNG 32 px', 'mikro-32.png'], ['PNG 16 px', 'mikro-16.png']] } ] }
 ];
 const logoFile = (k, s) => { if (s.startsWith('mikro')) { const m = 'logos/eadem-' + k.replace('appicon', 'mikro'); return s === 'mikro-svg' ? m + '.svg' : m + '-' + s.slice(6); } return 'logos/eadem-' + k + (s === 'svg' ? '.svg' : '-' + s); };
 V.ci = () => {
