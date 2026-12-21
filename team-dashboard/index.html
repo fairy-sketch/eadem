@@ -174,12 +174,10 @@ textarea.in{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
 .lg-s{display:flex;flex-wrap:wrap;gap:6px}
 .lg-b{height:32px;padding:0 12px;border:0;border-radius:10px;background:var(--fill);font:500 13px var(--sans);color:var(--ink);cursor:pointer;transition:background-color .2s}.lg-b:hover{background:var(--fill2)}
 @media (max-width:640px){.lg-row{grid-template-columns:minmax(0,1fr)}}
-/* CI-Handbuch, Teil des Dashboards. Alles nur innerhalb von .civ */
-.civ button{font:inherit;color:inherit;cursor:pointer}.civ .mono{font:500 11px 'JetBrains Mono', ui-monospace, Menlo, monospace;letter-spacing:.04em;text-transform:uppercase;color:#6B6A64}.civ .nv{display:grid;grid-template-columns:30px 1fr;align-items:baseline;width:100%;padding:12px 0;border:0;border-top:1px solid rgba(20,20,19,.12);background:none;text-align:left;font:500 15px Switzer,sans-serif;color:#5C5B55;transition:color .3s}.civ .nv:hover,.civ .nv.on{color:#141413}.civ .nv.on{font-weight:600}.civ .nv .mono{font-size:11px}.civ .nv.on .mono{color:#3D5A0A}.civ .h1{margin:14px 0 0;font:700 clamp(44px,6vw,84px)/.92 Satoshi,sans-serif;letter-spacing:-.045em}.civ .h2{margin:0;font:700 28px/1.05 Satoshi,sans-serif;letter-spacing:-.035em}.civ .lead{margin:18px 0 0;max-width:62ch;font-size:18px;line-height:1.55;color:#3C3B37}.civ .sec{margin-top:64px;padding-top:24px;border-top:1px solid #141413}.civ .sp{position:relative;overflow:hidden;background:#F3F2ED;color:#141413;font-family:Switzer,sans-serif;box-shadow:0 1px 2px rgba(20,20,19,.06),0 30px 60px -34px rgba(20,20,19,.38);flex:none}.civ .sp.dk{background:#1B1B19;color:#F4F3EE}.civ .grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.45}.civ .grain.gd{mix-blend-mode:screen;opacity:.14;filter:invert(1)}.civ .crop{position:absolute;width:8px;height:8px;border:0 solid}.civ .swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px 18px;margin-top:18px}.civ .swb{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-start;text-align:left}.civ .swc{display:flex;align-items:flex-end;height:110px;padding:10px 12px;box-sizing:border-box;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(20,20,19,.1)}.civ .swb:hover .swc{box-shadow:inset 0 0 0 1px rgba(20,20,19,.4)}.civ .tg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(20,20,19,.14)}.civ .tg button{height:34px;padding:0 14px;border:0;border-radius:999px;background:none;font:500 13px Switzer,sans-serif;color:#5C5B55}.civ .tg button.on{background:#141413;color:#F4F3EE}.civ .stg{display:flex;justify-content:center;align-items:center;min-height:500px;padding:40px 20px;box-sizing:border-box;background:#E6E4DE;border-radius:16px;overflow:auto}.civ .gw{position:relative;display:inline-block}.civ .gov{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,rgba(42,65,111,.16) 0 1px,transparent 1px calc(100% / var(--c)));box-shadow:inset 0 0 0 1px rgba(42,65,111,.5)}.civ .ap{display:grid;grid-template-columns:26px 1fr;width:100%;padding:11px 0;border:0;border-bottom:1px solid rgba(20,20,19,.12);background:none;text-align:left;font:500 14px Switzer,sans-serif;color:#5C5B55}.civ .ap.on{color:#141413;font-weight:600}.civ .ap.on .mono{color:#3D5A0A}.civ .pill{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 18px;border:0;border-radius:999px;background:#141413;color:#F4F3EE;font:600 14px Switzer,sans-serif}.civ .pill i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#C8F560;color:#141413}
-@media (max-width:760px){.civ .stg .gw{zoom:.62}.civ .stg{min-height:340px}}
-
-.civ>div{min-height:0!important;background:transparent!important}.civ span[style*="border-radius: 50%"],.civ span[style*="border-radius: 7px"]{flex:none}.civ>div>div{padding:0!important}
-#main .col:has(.civ){max-width:1320px}.civ .stg{overflow-x:auto}
+/* CI-Handbuch: ganze Fläche, Original-Layout im Shadow DOM */
+#ciseite{display:none}body.ci-voll .shell{display:none}body.ci-voll #ciseite{display:block}
+.cibar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;height:48px;padding:0 clamp(16px,4vw,56px);background:#EFEEEA;border-bottom:1px solid rgba(20,20,19,.12)}
+.cibar a{font:500 14px var(--sans);color:var(--ink);text-decoration:none;padding:8px 0}.cibar a:hover{text-decoration:underline;text-underline-offset:3px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
 </head>
@@ -194,8 +192,27 @@ textarea.in{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
 </aside>
 <main id="main" aria-live="polite"><div class="col"><p class="empty">Wird geladen …</p></div></main>
 </div>
+<div id="ciseite"><nav class="cibar" aria-label="Dashboard"><a href="#start">← Zurück zum Team</a><a href="#logos">Logos herunterladen</a></nav><div id="civ"></div></div>
 <div class="flash" id="flash" role="status"></div>
-<template id="ci-tpl">
+<template id="ci-tpl"><style>:host{all:initial;display:block}
+
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font:500 11px 'JetBrains Mono', ui-monospace, Menlo, monospace;letter-spacing:.04em;text-transform:uppercase;color:#6B6A64}
+.nv{display:grid;grid-template-columns:30px 1fr;align-items:baseline;width:100%;padding:12px 0;border:0;border-top:1px solid rgba(20,20,19,.12);background:none;text-align:left;font:500 15px Switzer,sans-serif;color:#5C5B55;transition:color .3s}.nv:hover,.nv.on{color:#141413}.nv.on{font-weight:600}.nv .mono{font-size:11px}.nv.on .mono{color:#3D5A0A}
+.h1{margin:14px 0 0;font:700 clamp(44px,6vw,84px)/.92 Satoshi,sans-serif;letter-spacing:-.045em}.h2{margin:0;font:700 28px/1.05 Satoshi,sans-serif;letter-spacing:-.035em}
+.lead{margin:18px 0 0;max-width:62ch;font-size:18px;line-height:1.55;color:#3C3B37}
+.sec{margin-top:64px;padding-top:24px;border-top:1px solid #141413}
+.sp{position:relative;overflow:hidden;background:#F3F2ED;color:#141413;font-family:Switzer,sans-serif;box-shadow:0 1px 2px rgba(20,20,19,.06),0 30px 60px -34px rgba(20,20,19,.38);flex:none}.sp.dk{background:#1B1B19;color:#F4F3EE}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.45}.grain.gd{mix-blend-mode:screen;opacity:.14;filter:invert(1)}
+.crop{position:absolute;width:8px;height:8px;border:0 solid}
+.swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px 18px;margin-top:18px}.swb{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-start;text-align:left}.swc{display:flex;align-items:flex-end;height:110px;padding:10px 12px;box-sizing:border-box;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(20,20,19,.1)}.swb:hover .swc{box-shadow:inset 0 0 0 1px rgba(20,20,19,.4)}
+.tg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(20,20,19,.14)}.tg button{height:34px;padding:0 14px;border:0;border-radius:999px;background:none;font:500 13px Switzer,sans-serif;color:#5C5B55}.tg button.on{background:#141413;color:#F4F3EE}
+.stg{display:flex;justify-content:center;align-items:center;min-height:500px;padding:40px 20px;box-sizing:border-box;background:#E6E4DE;border-radius:16px;overflow:auto}.gw{position:relative;display:inline-block}
+.gov{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,rgba(42,65,111,.16) 0 1px,transparent 1px calc(100% / var(--c)));box-shadow:inset 0 0 0 1px rgba(42,65,111,.5)}
+.ap{display:grid;grid-template-columns:26px 1fr;width:100%;padding:11px 0;border:0;border-bottom:1px solid rgba(20,20,19,.12);background:none;text-align:left;font:500 14px Switzer,sans-serif;color:#5C5B55}.ap.on{color:#141413;font-weight:600}.ap.on .mono{color:#3D5A0A}
+.pill{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 18px;border:0;border-radius:999px;background:#141413;color:#F4F3EE;font:600 14px Switzer,sans-serif}.pill i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#C8F560;color:#141413}
+@media (max-width:760px){.stg .gw{zoom:.62}.stg{min-height:340px}}
+</style>
 <div style="min-height: 100vh; background: #EFEEEA; color: #141413; font-family: Switzer, system-ui, sans-serif">
 <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><filter id="cig" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0.6 -0.2"></feColorMatrix></filter></defs></svg>
 <div style="max-width: 1440px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 56px) 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
@@ -439,11 +456,12 @@ const IC = {
   entscheidungen: 'M5 12l5 5 9-10',
   wissen: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
   specs: 'M7 3h7l5 5v13H7zM14 3v5h5M10 12h6M10 16h6',
+  logos: 'M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14',
   ci: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01',
   papierkorb: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'
 };
 const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
-const NAV = [['start','Start'],['aktuell','Aktuell'],'Arbeit',['team','Woran wir arbeiten'],['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['ci','Unser CI'],['entscheidungen','Entscheidungen'],['specs','Specs'],['wissen','Wissen'],['papierkorb','Papierkorb']];
+const NAV = [['start','Start'],['aktuell','Aktuell'],'Arbeit',['team','Woran wir arbeiten'],['aufgaben','Aufgaben'],['kalender','Kalender'],['fragen','Offene Fragen'],['meetings','Meetings'],'Überblick',['kunden','Kunden'],['ci','Unser CI'],['logos','Logos'],['entscheidungen','Entscheidungen'],['specs','Specs'],['wissen','Wissen'],['papierkorb','Papierkorb']];
 
 let flashT = 0;
 function flash(msg){ const t = $('#flash'); t.textContent = msg; t.classList.add('show'); clearTimeout(flashT); flashT = setTimeout(() => t.classList.remove('show'), 2600); }
@@ -835,7 +853,7 @@ function ciNodes(node, sc){
 function ciPaint(){
   const host = document.getElementById('civ'), tpl = document.getElementById('ci-tpl'); if (!host || !tpl) return;
   if (!CI) { CI = new Component({}); CI.componentDidMount(); }
-  host.replaceChildren(...ciNodes(tpl.content, CI.renderVals()));
+  (host.shadowRoot || host.attachShadow({ mode: 'open' })).replaceChildren(...ciNodes(tpl.content, CI.renderVals()));
 }
 const LOGOS = [
   { name: 'Logo mit Schrift', note: 'Bildmarke Orbit und Wortmarke als Einheit. Abstand 0,17 × Schriftgrösse, wie im Handbuch.', items: [
@@ -860,10 +878,10 @@ const LOGOS = [
     { k: 'orbit-appicon-hell', label: 'Papier', bg: '#F3F2ED', img: 'logos/eadem-orbit-appicon-hell.svg', sizes: [['SVG', 'svg'], ['PNG 1024 px', '1024.png'], ['PNG 512 px', '512.png'], ['PNG 256 px', '256.png'], ['PNG 180 px', '180.png'], ['PNG 128 px', '128.png'], ['PNG 64 px', '64.png'], ['SVG Mikro', 'mikro-svg'], ['PNG 32 px', 'mikro-32.png'], ['PNG 16 px', 'mikro-16.png']] } ] }
 ];
 const logoFile = (k, s) => { if (s.startsWith('banner/')) return s; if (s.startsWith('mikro')) { const m = 'logos/eadem-' + k.replace('appicon', 'mikro'); return s === 'mikro-svg' ? m + '.svg' : m + '-' + s.slice(6); } return 'logos/eadem-' + k + (s === 'svg' ? '.svg' : '-' + s); };
-V.ci = () => {
-  setTimeout(ciPaint, 0);
+V.ci = () => '';
+V.logos = () => {
   const grp = g => `<div class="lg-g"><div class="lg-h"><b>${g.name}</b><span>${g.note}</span></div><div class="lg-row">${g.items.map(it => `<div class="lg-it"><div class="lg-pv" style="background:${it.bg}"><img src="${it.img}" alt="eadem ${g.name} ${it.label}"${it.round ? ' style="border-radius:50%"' : ''}></div><span class="lg-l">${it.label}</span><div class="lg-s">${it.sizes.map(z => `<button type="button" class="lg-b" data-dl="${logoFile(it.k, z[1])}">${z[0]}</button>`).join('')}</div></div>`).join('')}</div></div>`;
-  return `<section class="card2 lg" id="logos"><div class="hd"><div><h2>Logos herunterladen</h2><p class="sub" style="margin:4px 0 0">Logo mit Schrift, Wortmarke, Bildmarke Orbit, Social-Banner und App-Icon in allen Grössen. Schutzzone und Mindestgrösse stehen im Handbuch unten.</p></div><button type="button" class="bb" data-dl="logozip">Alle als ZIP</button></div>${LOGOS.map(grp).join('')}</section><div class="civ" id="civ"></div>`;
+  return hd('Logos', 'Logo mit Schrift, Wortmarke, Bildmarke Orbit, Social-Banner und App-Icon in allen Grössen. Schutzzone und Mindestgrösse stehen in «Unser CI».') + `<section class="card2 lg"><div class="hd"><h2>Herunterladen</h2><button type="button" class="bb" data-dl="logozip">Alle als ZIP</button></div>${LOGOS.map(grp).join('')}</section>`;
 };
 const CRC32T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC32T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -922,7 +940,7 @@ function render(){
 }
 
 /* ---------- Ereignisse ---------- */
-function route(){ const r = (location.hash || '#start').slice(1); S.route = V[r] ? r : 'start'; S.open = null; S.err = ''; render(); window.scrollTo(0, 0); }
+function route(){ const r = (location.hash || '#start').slice(1); S.route = V[r] ? r : 'start'; S.open = null; S.err = ''; document.body.classList.toggle('ci-voll', S.route === 'ci'); render(); if (S.route === 'ci' && !CI) ciPaint(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', route);
 document.addEventListener('click', async e => {
   const b = e.target.closest('button,a'); if (!b) return;
